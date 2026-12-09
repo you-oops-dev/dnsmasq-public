@@ -1,7 +1,7 @@
 !Title: Users filter you-oops-dev for ubo and abp
-!Last modified: 09 Dec 2026 03:18 UTC
+!Last modified: 09 Dec 2026 03:59 UTC
 !Expires: 1 hours
-!Records: 1923206
+!Records: 1923219
 
 /&*^$popup,domain=piracyproxy.app|piraproxy.info|unblocked.club|unblockedstreaming.net
 ^clickunder-
@@ -77372,6 +77372,7 @@
 ||42xsgorr3u7b997f.authenticate.net.daraz.com^
 ||42ym.cn^
 ||42yongxiao.icu.domain.name^
+||42zfpbz4bj3n1to7264n.rest^
 ||43000.9082.302br.net^
 ||43001.9082.302br.net^
 ||43002417.r.bat.bing.com^
@@ -352578,6 +352579,7 @@
 ||bravehearts.clickfunnels.com^
 ||bravehearts.leaddyno.com^
 ||bravehearts.ositracker.com^
+||bravejersey.mobi^
 ||braveknight.quizkid.net^
 ||braveknowscode.com^
 ||bravelast.store^
@@ -378259,6 +378261,7 @@
 ||carefuldolls.com^
 ||carefuldolls.com^$third-party
 ||carefulgaljoen.shop^
+||carefulpearl.com^
 ||careful-things.surge.sh^
 ||carefultiger.com^
 ||carefulwater.com^
@@ -502251,6 +502254,7 @@
 ||d.cntv.cn^
 ||dcnvc.rdtk.io^
 ||d.cnvrcq.xyz^
+||dcnvxtguidlpz.online^
 ||d.cnwsxc.xyz^
 ||d.cny888nft.xyz^
 ||dcnytdpke.xyz^
@@ -610949,6 +610953,7 @@
 ||enlish-test.net^
 ||enlist.adx1.com^
 ||enlistbuilding.aweber.com^
+||enlistfogyishfz.cyou^
 ||enlist.ltd^
 ||enlivenbeauty.clickfunnels.com^
 ||enlivenessentials.leaddyno.com^
@@ -616157,6 +616162,7 @@
 ||ermusiclab.com^
 ||ermutigtfuehren.com^
 ||erm.xn----7sbbb0cbercgc8m.kiev.ua^
+||ern7853ruxeghm.cfd^
 ||ernaedie-relay.iocnt.net^
 ||ernaehrungsberatung-latzel-jost.de^
 ||ernaehrungsplan-kostenlos.org^
@@ -726296,6 +726302,7 @@
 ||habusima.uno^
 ||habusmangeao.cyou^
 ||habutchodset.com^
+||habvxojiokwzm.online^
 ||habyc.com^
 ||habzrfabrlscm.online^
 ||hacanh.com^
@@ -813026,6 +813033,7 @@
 ||jbqkw9nd.api.commercecloud.salesforce.com^
 ||jbqmjdbxsxlyj.site^
 ||jbqtnmomoetzz.site^
+||jbqxamdckrprm.online^
 ||jbr8.becooldoright.com^
 ||j-brainintelligence.com^
 ||jbramie.net.db-ip.com^
@@ -813268,6 +813276,7 @@
 ||jc.lairdsdemonry.com^
 ||j.clarity.ms^
 ||jclarklawfirm.com^
+||jclatnvjsvkkq.site^
 ||jclay.pushengage.com^
 ||jcl.com.pk^
 ||j.clean.gg^
@@ -828220,6 +828229,7 @@
 ||jxhvzsygyzuma.website^
 ||jxhxsm.com^
 ||jxiiwldewtdql.online^
+||jxikxpqnykaqt.website^
 ||jxinyue.top^
 ||jxip.cn^
 ||jxiqoaszcfxve.website^
@@ -869944,6 +869954,7 @@
 ||lhdlbp.xyz^
 ||lhdmdjg.com^
 ||l.hdmodecam.live^
+||lhdnlwgdflvqr.site^
 ||lhdowdie.blackbeancafe.com^
 ||l.hdrezka.info^
 ||lheaiqflgtsil.site^
@@ -1075457,6 +1075468,7 @@
 ||old.coojpad.com^
 ||oldcopybookmark.000webhostapp.com^
 ||oldcorp-spring.net.daraz.com^
+||oldcounty.pro^
 ||oldcourt.monadticketing.com^
 ||old.cpanel.api.cp.opaidesk.ppt.dpanda.in^
 ||old.cpanel.meocon.net^
@@ -1465400,6 +1465412,7 @@
 ||vhqsxg.xyz^
 ||vhrbxb.vidaxl.nl^
 ||vhrdeal.com^
+||vhrhkpvgygoegn.com^
 ||vhribrqggheaj.website^
 ||vhrjzafblesxw.com^
 ||vhrservice.com^
