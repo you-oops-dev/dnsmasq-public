@@ -1,7 +1,7 @@
 !Title: Users filter you-oops-dev for ubo and abp
-!Last modified: 17 Dec 2026 11:53 UTC
+!Last modified: 17 Dec 2026 13:02 UTC
 !Expires: 1 hours
-!Records: 1924428
+!Records: 1924449
 
 /&*^$popup,domain=piracyproxy.app|piraproxy.info|unblocked.club|unblockedstreaming.net
 ^clickunder-
@@ -299154,6 +299154,7 @@
 ||axecable.store^
 ||axecash.com^
 ||axedana.xyz^
+||axedzshaehrkv.space^
 ||axeeffect.liveinternet.ru^
 ||a-xeel.go.pl^
 ||axeirontrees.com^
@@ -383755,6 +383756,7 @@
 ||cbng-h.info^
 ||cbn.hb.omtrdc.net^
 ||cbnibtjavoxha.com^
+||cbnmmlozszzov.site^
 ||cbnpcekwcypza.space^
 ||cbn.pd.ak.o.brightcove.com^
 ||cb-np-fd01-co-stg-ptn-6y6hqim4e5jam-h4gda4cwaje4gmax.z01.azurefd.net^
@@ -393079,6 +393081,7 @@
 ||cept.en.world-stone.com^
 ||ceptucson.com^
 ||ceptune.com^
+||cepurmcevzy.com^
 ||cepuslot.net^
 ||cep-v4.go.368.rocks^
 ||cep-v4.il119.com^
@@ -478441,6 +478444,7 @@
 ||cupwasher.xyz^
 ||cupwith.pro^
 ||cuqhr479r12dqydr.javhihi.net.daraz.com^
+||cuqirphyxcgjl.site^
 ||cuqjn2hn1c3u4s8x.0-astrologie.net.daraz.com^
 ||cuqjn2hn1c3u4s8x.dcsportal.0-astrologie.net.daraz.com^
 ||cuqkqcvjza.32.17.241mediaset.hb.tt.omtrdc.net^
@@ -678613,6 +678617,7 @@
 ||fvbrc.com^
 ||fvbrp.com^$third-party
 ||f.vbvku8jzrx24fyup.cyou^
+||fvbzsfqbedojy.online^
 ||fvc.alcatel-lucent.com^
 ||fvcbqm.xyz^
 ||fvch.co.uk^
@@ -704340,6 +704345,7 @@
 ||gnxnzqkkxetca.online^
 ||gnxnz.rdtk.io^
 ||gnxr.igg.biz^
+||gnxsyyzbgftzq.online^
 ||gnxxgkdwrasgt.space^
 ||gnxxw.com^
 ||g.nxxxn.ga^
@@ -714636,6 +714642,7 @@
 ||gqhlrr.fragrancedirect.co.uk^
 ||gqhn6eim8drcapem0y5zxndnkden1ac7.edns.ip-api.com^
 ||gqhufphizxbjc.site^
+||gqiaeuulwmkxu.website^
 ||gqict.com^
 ||gqiqpebzsgcrc.website^
 ||gqizxh.xyz^
@@ -721616,6 +721623,7 @@
 ||gtu5.mjt.lu^
 ||gtua.hit.gemius.pl^
 ||gtudkfe.com^
+||gtugutqpuokr.in^
 ||gtuine.xyz^
 ||gtujwb.xyz^
 ||gtuk.hit.gemius.pl^
@@ -803217,6 +803225,7 @@
 ||iqgyjcdyojkjp.online^
 ||iqhashtagss.tapfiliate.com^
 ||iqh.net^
+||iqhpmdeiqlyor.website^
 ||iqhvhdryglkmw.com^
 ||iqiebgne.top^
 ||iqietsyotgcxz.site^
@@ -864515,6 +864524,7 @@
 ||ldv.midoplay.com^
 ||ldvnehc.xyz^
 ||ldvpn.thetradedesk.com^
+||ldvsfrdzmxzfc.space^
 ||ldvt.doma2.info^
 ||ldvz.adj.st^
 ||ldwellon.com^
@@ -994801,6 +994811,7 @@
 ||musichits.org^
 ||musichub.matomo.cloud^
 ||musicianabrasiveorganism.com^
+||musiciandeals.com^
 ||musician.hair^
 ||musiciansaudience.com^
 ||musiciansaudience.hb.ak-is2.net^
@@ -1048483,6 +1048494,7 @@
 ||nqxweb-whatsapp.com^
 ||nqyerolb.innovation-lifecycle.com^
 ||nqyhzc.com^
+||nqynkyprrdjei.website^
 ||nqyuel589fq5.esgrounding.com^
 ||nqyvanxrvjfng.website^
 ||nqz6wor4.xyz^
@@ -1070868,6 +1070880,7 @@
 ||odxeoc.xyz^
 ||odxny.byinter.net^
 ||odxot.com^
+||odxxfjrnwgycb.website^
 ||odxxkeomesoiv.space^
 ||ody3.me^
 ||odybnqyzqzdab.space^
@@ -1093558,6 +1093571,7 @@
 ||otvir.pp.ua^
 ||otvlehf.com^
 ||otvojqdrozce.com^
+||otvplm5qpngn86ctb2ct3y8mz26f.rest^
 ||otvrashenie.pics^
 ||otvxa.com^
 ||otwaagpjpgctw.online^
@@ -1222590,6 +1222604,7 @@
 ||rhz4s.adj.st^
 ||rhzdxgtpsgkhg.site^
 ||rhzeos.xyz^
+||rhzr5czp2hbcpzvv42uu.cfd^
 ||rhz.ru^
 ||rhzte.adj.st^
 ||rhzulyzpjvwmy.online^
@@ -1237097,6 +1237112,7 @@
 ||ruparupatoys.shop^
 ||rupatch.com^
 ||rupaui.xyz^
+||rupavtwt.in^
 ||rupcjfh5wazkvx54.emailvision.net.daraz.com^
 ||rupcjfh5wazkvx54.production-documentsns.partner-pay.net.daraz.com^
 @@||rup.com.ua^$generichide
@@ -1399027,6 +1399043,7 @@
 ||tht22017.000webhostapp.com^
 ||thtadnet.com^
 ||thtcannabis.com^
+||thtdrmrymewbv.website^
 ||thterras.com^
 ||thtfykuytdrse.000webhostapp.com^
 ||tht-group-inc.myshopify.org^
@@ -1479611,6 +1479628,7 @@
 ||vn.jaygeepigs.com^
 ||vnjazjelnhbjq.online^
 ||vn-j.com.vn^
+||vnjkuubqwodjnt.com^
 ||vnjvupnrboobpz.com^
 ||vnkcki.xyz^
 ||vnkpcielaguki.online^
@@ -1526409,6 +1526427,7 @@
 ||wombogamesbrasil.000webhostapp.com^
 ||wombot.leaddyno.com^
 ||wombsaimscary.com^
+||wombspaceralgum.cyou^
 ||wombyonoclea.guru^
 ||womclub.refersion.com^
 ||womcom.blog.shinobi.jp^
@@ -1795521,6 +1795540,7 @@
 ||xquekeeq.com^
 ||xquhw.mjt.lu^
 ||xquln80vqq.xyz^
+||xqumhdghnptbd.online^
 ||xquox.mjt.lu^
 ||xqupwc.emp.at^
 ||xqurz.mjt.lu^
@@ -1883545,6 +1883565,7 @@ knife.media,lemonade.style##.widget-banner
 kniga-diva.ru##a[href^="http://golosplus.ru/index.php"]
 knigavuhe.org##.-adfb
 knigavuhe.org##.-recreativ
+knigavuhe.org##.type_recreativ
 knigavuhe.org,yummy-ani.me,yummyani.me##div[class*="adfinity_block"]
 knigi-chitaty.ru##.button[href^="/download.php?q="]
 knigi.link,myzooplanet.ru###top_reklama
