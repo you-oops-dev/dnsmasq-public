@@ -9,6 +9,10 @@ on:
     # * is a special character in YAML so you have to quote this string
     - cron: '0 */3 * * *'
 
+concurrency:
+  group: gen-cron-${{ github.ref }}
+  cancel-in-progress: false
+
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   # The "build" workflow
@@ -100,7 +104,7 @@ jobs:
         COREDNS_VER: 1.14.1
       run: |
        sudo apt update && sudo apt install libarchive-tools wget curl make software-properties-common git dnsmasq ipset ipset-persistent iptables iptables-persistent dbus -y --no-install-suggests
-       sudo wget ${URL_PREBUILD_COREDNS} -P /tmp/ && sudo mv -fv /tmp/coredns_${COREDNS_VER}_linux_amd64.tgz /tmp/coredns.tgz
+       sudo curl -fsSL -4 --connect-timeout 10 --max-time 180 --retry 3 --retry-delay 2 -o /tmp/coredns_${COREDNS_VER}_linux_amd64.tgz "${URL_PREBUILD_COREDNS}" && sudo mv -fv /tmp/coredns_${COREDNS_VER}_linux_amd64.tgz /tmp/coredns.tgz
        sudo bsdtar -pvxf /tmp/coredns.tgz && sudo mv -fv coredns /usr/local/bin/coredns && sudo rm -fv /tmp/coredns.tgz
        sudo chmod -c 755 /usr/local/bin/coredns && sudo chown -c root:root /usr/local/bin/coredns
        whereis coredns
@@ -173,6 +177,7 @@ jobs:
           pip install -r utils/requirements.txt
 
     - name: Pre-start and start bash script
+      timeout-minutes: 30
       env:
         LANG: en_US.UTF-8
         CHARSET: UTF-8
@@ -207,15 +212,7 @@ jobs:
       run: sudo ipset create bad hash:ip maxelem 1000000 && sudo ipset create bad_static hash:ip maxelem 1000000000 && sudo ipset create unblock hash:ip maxelem 1000000 timeout 3600 && sudo ipset create unblock_static hash:ip maxelem 1000000000 && sudo ipset -L unblock | head -n 15
 
     - name: Commit configs files
-      uses: stefanzweifel/git-auto-commit-action@v5
-      with:
-        commit_message: "Auto-update config"
-        file_pattern: './*/*/*/*.conf'
-        commit_options: "--no-verify"
-        repository: .
-        commit_user_name: github-actions[bot]
-        commit_user_email: github-actions[bot]@users.noreply.github.com
-        commit_author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+      run: bash utils/commit_and_push.sh "Auto-update config" './*/*/*/*.conf'
 
     - name: Install depends for Phase 2
       run: sudo apt-get install -y zstd zip grepcidr libarchive-tools
@@ -228,15 +225,7 @@ jobs:
         sudo bash -x ./utils/create_ipset.sh
 
     - name: Commit ipset configs file
-      uses: stefanzweifel/git-auto-commit-action@v5
-      with:
-          commit_message: "Auto-update configs"
-          file_pattern: './*/*/*.conf.zst'
-          commit_options: "--no-verify"
-          repository: .
-          commit_user_name: github-actions[bot]
-          commit_user_email: github-actions[bot]@users.noreply.github.com
-          commit_author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+      run: bash utils/commit_and_push.sh "Auto-update configs" './*/*/*.conf.zst'
 
     - shell: bash
       env:
@@ -248,39 +237,24 @@ jobs:
         sudo mv -fv ./whitelist.hostname /tmp/secret-list/
 
     - name: Generation adlist for dnsmasq
+      timeout-minutes: 30
       run: |
         echo "addn-hosts=/etc/dnsmasq.d/hosts" | sudo tee -a /etc/dnsmasq.conf
         sudo cp -fv utils/update-filter-dnsmasq.sh /tmp/ && sudo chmod -c 755 /tmp/update-filter-dnsmasq.sh
         sudo chown -c root:root /tmp/update-filter-dnsmasq.sh && sudo /tmp/update-filter-dnsmasq.sh
 
     - name: Commit dnsmasq adlist
-      uses: stefanzweifel/git-auto-commit-action@v5
-      with:
-          commit_message: "Auto-update adlist for dnsmasq"
-          file_pattern: './*/*/hosts ./*/*/domains.host'
-          commit_options: "--no-verify"
-          repository: .
-          commit_user_name: github-actions[bot]
-          commit_user_email: github-actions[bot]@users.noreply.github.com
-          commit_author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+      run: bash utils/commit_and_push.sh "Auto-update adlist for dnsmasq" './*/*/hosts' './*/*/domains.host'
 
     - name: Commit for uBlock origin list
-      uses: stefanzweifel/git-auto-commit-action@v5
-      with:
-          commit_message: "Auto-update for uBlock Origin lists"
-          file_pattern: './ublock_origin_hosts.txt ./ublock_origin_abp.txt'
-          commit_options: "--no-verify"
-          repository: .
-          commit_user_name: github-actions[bot]
-          commit_user_email: github-actions[bot]@users.noreply.github.com
-          commit_author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+      run: bash utils/commit_and_push.sh "Auto-update for uBlock Origin lists" ./ublock_origin_hosts.txt ./ublock_origin_abp.txt
 
     - shell: bash
       env:
         URL_DEB_SING_BOX: https://github.com/SagerNet/sing-box/releases/download/v1.11.11/sing-box_1.11.11_linux_amd64.deb
         DEBIAN_FRONTEND: noninteractive
       run: |
-       sudo wget -4q -nv -O - ${URL_DEB_SING_BOX} > ./sing-box.deb
+       sudo curl -fsSL -4 --connect-timeout 10 --max-time 180 --retry 3 --retry-delay 2 -o ./sing-box.deb "${URL_DEB_SING_BOX}"
        sudo dpkg -i ./sing-box.deb && sudo rm -fv ./sing-box.deb
 
     - name: Generation rules for Sing-Box prepare
@@ -289,15 +263,7 @@ jobs:
         sudo chown -c root:root /tmp/create_rules_sing-box.sh && sudo /tmp/create_rules_sing-box.sh prepare
 
     - name: Commit files for Sing-Box
-      uses: stefanzweifel/git-auto-commit-action@v5
-      with:
-           commit_message: "Auto-update files for sing-box"
-           file_pattern: './templates/sing-box/domain.txt ./templates/sing-box/ip.txt ./templates/sing-box/domain_wildcard.txt ./templates/sing-box/domain_all.txt'
-           commit_options: "--no-verify"
-           repository: .
-           commit_user_name: github-actions[bot]
-           commit_user_email: github-actions[bot]@users.noreply.github.com
-           commit_author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+      run: bash utils/commit_and_push.sh "Auto-update files for sing-box" ./templates/sing-box/domain.txt ./templates/sing-box/ip.txt ./templates/sing-box/domain_wildcard.txt ./templates/sing-box/domain_all.txt
 
     - name: Generation rules for Sing-Box gen
       run: |
@@ -305,26 +271,10 @@ jobs:
         sudo chown -c root:root /tmp/create_rules_sing-box.sh && sudo /tmp/create_rules_sing-box.sh gen
 
     - name: Commit adlist for Sing-Box
-      uses: stefanzweifel/git-auto-commit-action@v5
-      with:
-           commit_message: "Auto-update adlist for sing-box"
-           file_pattern: './templates/sing-box/adlist.lst ./templates/sing-box/adlist.json ./templates/sing-box/adlist.srs'
-           commit_options: "--no-verify"
-           repository: .
-           commit_user_name: github-actions[bot]
-           commit_user_email: github-actions[bot]@users.noreply.github.com
-           commit_author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+      run: bash utils/commit_and_push.sh "Auto-update adlist for sing-box" ./templates/sing-box/adlist.lst ./templates/sing-box/adlist.json ./templates/sing-box/adlist.srs
 
     - name: Commit refilter_plus for Sing-Box
-      uses: stefanzweifel/git-auto-commit-action@v5
-      with:
-           commit_message: "Auto-update refilter_plus for sing-box"
-           file_pattern: './templates/sing-box/sb-rules.zip ./templates/sing-box/refilter_plus_domains.lst ./templates/sing-box/refilter_plus_domains.json ./templates/sing-box/refilter_plus_domains.srs ./templates/sing-box/refilter_plus_ipsum.lst ./templates/sing-box/refilter_plus_ipsum.json ./templates/sing-box/refilter_plus_ipsum.srs ./templates/sing-box/refilter_plus-all.json ./templates/sing-box/refilter_plus-all.srs ./templates/sing-box/geoip.db ./templates/sing-box/geosite.db'
-           commit_options: "--no-verify"
-           repository: .
-           commit_user_name: github-actions[bot]
-           commit_user_email: github-actions[bot]@users.noreply.github.com
-           commit_author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+      run: bash utils/commit_and_push.sh "Auto-update refilter_plus for sing-box" ./templates/sing-box/sb-rules.zip ./templates/sing-box/refilter_plus_domains.lst ./templates/sing-box/refilter_plus_domains.json ./templates/sing-box/refilter_plus_domains.srs ./templates/sing-box/refilter_plus_ipsum.lst ./templates/sing-box/refilter_plus_ipsum.json ./templates/sing-box/refilter_plus_ipsum.srs ./templates/sing-box/refilter_plus-all.json ./templates/sing-box/refilter_plus-all.srs ./templates/sing-box/geoip.db ./templates/sing-box/geosite.db
 
     - name: Prepare artifacts
       run: echo "BUILD_TIMESTAMP=$(date '+%d.%m.%Y_%H-%M-%S')" >> $GITHUB_ENV

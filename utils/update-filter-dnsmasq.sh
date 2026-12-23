@@ -12,6 +12,64 @@ export HOME_GITHUB=$(pwd)
 export LANG=en_US.UTF-8
 export CHARSET=UTF-8
 
+# Сетевые запросы: ограничиваем время ожидания и число повторов,
+# чтобы один недоступный источник не подвешивал весь job.
+FETCH_CONNECT_TIMEOUT="${FETCH_CONNECT_TIMEOUT:-10}"
+FETCH_MAX_TIME="${FETCH_MAX_TIME:-180}"
+FETCH_RETRIES="${FETCH_RETRIES:-3}"
+
+fetch() {
+    local rc=0 url
+    for url in "$@"; do
+        if ! curl -fsSL -4 \
+            --connect-timeout "$FETCH_CONNECT_TIMEOUT" \
+            --max-time "$FETCH_MAX_TIME" \
+            --retry "$FETCH_RETRIES" \
+            --retry-delay 2 \
+            --retry-connrefused \
+            --speed-limit 1024 --speed-time 30 \
+            "$url"; then
+            echo "[fetch] ОШИБКА загрузки: $url" >&2
+            rc=1
+        fi
+    done
+    return "$rc"
+}
+
+fetch_to_file() {
+    local dest="$1"; shift
+    local tmp
+    tmp="$(mktemp "${dest}.XXXXXX")" || return 1
+    if fetch "$@" > "$tmp" && [[ -s "$tmp" ]]; then
+        mv -f "$tmp" "$dest"
+    else
+        [[ -s "$tmp" ]] || echo "[fetch] ОШИБКА: пустой ответ для $*" >&2
+        rm -f "$tmp"
+        : > "$dest"
+        return 1
+    fi
+}
+
+fetch_to_dir() {
+    local dir="$1"; shift
+    local url name
+    for url in "$@"; do
+        if [[ "$url" == */ ]]; then
+            name="index.html"
+        else
+            name="${url%%[?#]*}"
+            name="${name##*/}"
+            [[ -n "$name" ]] || name="index.html"
+        fi
+        fetch_to_file "${dir%/}/$name" "$url" || true
+    done
+}
+
+# Сортировка с байтовым сравнением (C locale) и временными файлами в /tmp (tmpfs)
+csort() {
+    LC_ALL=C sort -T /tmp "$@"
+}
+
 
 delele_dir(){
     rm -rf /tmp/filter/
@@ -34,43 +92,43 @@ echo ""
 
 mkdir -pv /tmp/filter/
 echo "Загрузка листа... Содержит домена трекеров"
-wget -nv -4 -O /tmp/filter/Airelle-trc.hostname https://v.firebog.net/hosts/Airelle-trc.txt
+fetch_to_file /tmp/filter/Airelle-trc.hostname https://v.firebog.net/hosts/Airelle-trc.txt
 echo ""
 
 echo "YouTube ads block..."
-wget -4q -nv -O - https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/Adblock-YouTube-Ads.txt | awk -F\# '$1!="" { print $1 ;}' | sed '/#/d' | sort -T /root/ | uniq > /tmp/filter/youtube_ads.hostname
+fetch https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/Adblock-YouTube-Ads.txt | awk -F\# '$1!="" { print $1 ;}' | sed '/#/d' | csort -u > /tmp/filter/youtube_ads.hostname
 
 echo "Загрузка листа... Содержит домена трекеров"
-wget -nv -4 -P /tmp/filter/ https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/hosts/spy.txt
+fetch_to_dir /tmp/filter/ https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/hosts/spy.txt
 sed -i '/vortex.data.microsoft.com/d; /vortex-win.data.microsoft.com/d' /tmp/filter/spy.txt
 cat /tmp/filter/spy.txt | awk -F\# '$1!="" { print $1 ;}' | awk '{print $2}' > /tmp/filter/spy.hostname
 echo ""
 
-wget -nv -4 -P /tmp/filter/ https://bitbucket.org/ethanr/dns-blacklists/raw/8575c9f96e5b4a1308f2f12394abd86d0927a4a0/bad_lists/Mandiant_APT1_Report_Appendix_D.txt
-cat /tmp/filter/Mandiant_APT1_Report_Appendix_D.txt | sed '/#/d' | sort -T /root/ | uniq > /tmp/filter/Mandiant_APT1_Report_Appendix_D.hostname
+fetch_to_dir /tmp/filter/ https://bitbucket.org/ethanr/dns-blacklists/raw/8575c9f96e5b4a1308f2f12394abd86d0927a4a0/bad_lists/Mandiant_APT1_Report_Appendix_D.txt
+cat /tmp/filter/Mandiant_APT1_Report_Appendix_D.txt | sed '/#/d' | csort -u > /tmp/filter/Mandiant_APT1_Report_Appendix_D.hostname
 rm -fv /tmp/filter/Mandiant_APT1_Report_Appendix_D.txt
 
-wget -4q -nv -O - https://raw.githubusercontent.com/FadeMind/hosts.extras/master/add.Risk/hosts | sed 's/0.0.0.0 //g' | sed '/#/d' | sort -T /root/ | uniq > /tmp/filter/add_Risk.hostname
+fetch https://raw.githubusercontent.com/FadeMind/hosts.extras/master/add.Risk/hosts | sed -e 's/0.0.0.0 //g' -e '/#/d' | csort -u > /tmp/filter/add_Risk.hostname
 
-wget -4q -nv -O - https://raw.githubusercontent.com/DRSDavidSoft/additional-hosts/master/domains/blacklist/fake-domains.txt | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/ //g' | sed '/#/d' | sort -T /root/ | uniq > /tmp/filter/fake-domains.hostname
+fetch https://raw.githubusercontent.com/DRSDavidSoft/additional-hosts/master/domains/blacklist/fake-domains.txt | sed -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/ //g' -e '/#/d' | csort -u > /tmp/filter/fake-domains.hostname
 
-wget -4q -nv -O - https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/gambling-social/hosts | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed '/:/d' | sed '/ip6/d' | sed '/!/d' | sed '/#/d' | sed 's/ //g' | sort -T /root/ | uniq > /tmp/filter/gambling-social.hostname
+fetch https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/gambling-social/hosts | sed -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/:/d' -e '/ip6/d' -e '/!/d' -e '/#/d' -e 's/ //g' | csort -u > /tmp/filter/gambling-social.hostname
 
-wget -4q -nv -O - https://adblock.mahakala.is/ | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed '/:/d' | sed '/ip6/d' | sed '/!/d' | sed '/#/d' | sed 's/ //g' | sort -T /root/ | uniq > /tmp/filter/mahakala.hostname
+fetch https://adblock.mahakala.is/ | sed -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/:/d' -e '/ip6/d' -e '/!/d' -e '/#/d' -e 's/ //g' | csort -u > /tmp/filter/mahakala.hostname
 
 #wget -4q -nv -O - https://block.energized.pro/blu/formats/domains.txt | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed '/:/d' | sed '/ip6/d' | sed '/!/d' | sed '/#/d' | sed 's/ //g' | sort -T /root/ | uniq > /tmp/filter/energized.hostname
 
-wget -4q -nv -O - https://raw.githubusercontent.com/DataMaster-2501/DataMaster-Android-AdBlock-Hosts/master/hosts | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed '/:/d' | sed '/ip6/d' | sed '/!/d' | sed '/#/d' | sed 's/ //g' | sort -T /root/ | uniq > /tmp/filter/DataMaster.hostname
+fetch https://raw.githubusercontent.com/DataMaster-2501/DataMaster-Android-AdBlock-Hosts/master/hosts | sed -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/:/d' -e '/ip6/d' -e '/!/d' -e '/#/d' -e 's/ //g' | csort -u > /tmp/filter/DataMaster.hostname
 
-wget -4q -nv -O - https://raw.githubusercontent.com/blocklistproject/Lists/master/scam.txt | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/ //g' | sed '/#/d' | sort -T /root/ | uniq > /tmp/filter/scam.hostname
+fetch https://raw.githubusercontent.com/blocklistproject/Lists/master/scam.txt | sed -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/ //g' -e '/#/d' | csort -u > /tmp/filter/scam.hostname
 
 echo "Загрузка список хостов TikTok (но не включаем его)"
-wget -nv -4 -P /tmp/filter/ https://raw.githubusercontent.com/d43m0nhLInt3r/socialblocklists/master/TikTok/tiktokblocklistWithoutRegex.txt
+fetch_to_dir /tmp/filter/ https://raw.githubusercontent.com/d43m0nhLInt3r/socialblocklists/master/TikTok/tiktokblocklistWithoutRegex.txt
 cat /tmp/filter/tiktokblocklistWithoutRegex.txt | awk '{print $2}' > /tmp/filter/tiktok_block.hostname_off
 echo ""
 
 echo "Загрузка листа... Содержит домена вредоностных сайтов с вредоностным ПО..."
-wget -4 -nv -P /tmp/filter/ https://urlhaus.abuse.ch/downloads/hostfile/
+fetch_to_dir /tmp/filter/ https://urlhaus.abuse.ch/downloads/hostfile/
 #Конвертирование DOS>UTF-8
 tr -d '\r' < /tmp/filter/index.html > /tmp/filter/index.utf8
 rm /tmp/filter/index.html
@@ -83,97 +141,97 @@ echo ""
 #echo ""
 
 echo "Загрузка листа... Содержит домена для блокировки рекламы.Оч.Жесткая блокировка"
-wget -nv -4 -P /tmp/filter/ https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds-Ultra.txt
+fetch_to_dir /tmp/filter/ https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds-Ultra.txt
 #Чистка
 cat /tmp/filter/GoodbyeAds-Ultra.txt | awk -F\# '$1!="" { print $1 ;}' | grep -i 0.0.0.0 | sed '/0.0.0.0 0.0.0.0/d' | awk '{print $2}' > /tmp/filter/GoodbyeAds-Ultra.hostname
 echo ""
 
 echo "Загрузка листа... Содержит домена для блокировки Facebook..."
-wget -nv -4 -P /tmp/filter/ https://github.com/d43m0nhLInt3r/socialblocklists/raw/master/Facebook/facebookblocklist.txt
+fetch_to_dir /tmp/filter/ https://github.com/d43m0nhLInt3r/socialblocklists/raw/master/Facebook/facebookblocklist.txt
 #Чистка от закоментированых строк
 cat /tmp/filter/facebookblocklist.txt | awk '{print $2}' > /tmp/filter/facebookblocklist.hostname.hostname_off
 echo ""
 
 echo "Загрузка листа... Содержит домена для блокировки Майнеров..."
-wget -nv -4 -O /tmp/filter/adblock-nocoin.txt https://raw.githubusercontent.com/hoshsadiq/adblock-nocoin-list/master/hosts.txt
+fetch_to_file /tmp/filter/adblock-nocoin.txt https://raw.githubusercontent.com/hoshsadiq/adblock-nocoin-list/master/hosts.txt
 #Чистка от закоментированых строк
 cat /tmp/filter/adblock-nocoin.txt | awk -F\# '$1!="" { print $1 ;}' | awk '{print $2}' > /tmp/filter/adblock-nocoin.hostname
 echo ""
 
 echo "Загрузка листа... Многоцелевой"
-wget -nv -4 -O /tmp/filter/serverlist.php https://pgl.yoyo.org/adservers/serverlist.php
+fetch_to_file /tmp/filter/serverlist.php https://pgl.yoyo.org/adservers/serverlist.php
 #Чистка от HTML-кода
 cat /tmp/filter/serverlist.php | sed 's/<\/*[^>]*>//g' | grep ^127.0.0.1 | awk '{print $2}' > /tmp/filter/serverlist.hostname
 echo ""
 
 echo "Загрузка листа для блокировки рекламы..."
-wget -nv -4 -O /tmp/filter/01_hosts.txt https://raw.githubusercontent.com/Yhonay/antipopads/master/hosts
+fetch_to_file /tmp/filter/01_hosts.txt https://raw.githubusercontent.com/Yhonay/antipopads/master/hosts
 cat /tmp/filter/01_hosts.txt | awk -F\# '$1!="" { print $1 ;}' | awk '{print $2}' > /tmp/filter/antipopads.hostname
 echo ""
 
 ##Блокирует платные подписки от ОПСОС
 echo "Загрузка листа... Содержит домена для блокировки wap-click..."
 #BEELINE
-wget -4 -nv -O /tmp/filter/wapclick_beeline.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_wapclick_beeline_podpiski_all
+fetch_to_file /tmp/filter/wapclick_beeline.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_wapclick_beeline_podpiski_all
 #MEGAFON
-wget -4 -nv -O /tmp/filter/wapclick_megafon.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_wapclick_megafon_all
+fetch_to_file /tmp/filter/wapclick_megafon.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_wapclick_megafon_all
 #MEGAFON 2
-wget -4 -nv -O /tmp/filter/wapclick_megafon2.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_wapclick_megafon_podpiski_all
+fetch_to_file /tmp/filter/wapclick_megafon2.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_wapclick_megafon_podpiski_all
 #MTS
-wget -4 -nv -O /tmp/filter/wapclick_mts.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_wapclick_mts_podpiski_all
+fetch_to_file /tmp/filter/wapclick_mts.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_wapclick_mts_podpiski_all
 #ALL
-wget -4 -nv -O /tmp/filter/wapclick_all.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_wapclick_all
-cat /tmp/filter/wapclick_*.txt | awk -F\! '$1!="" { print $1 ;}' | sort -T /root/ | uniq | sed '1d'  > /tmp/filter/01_anti_wapclick.hostname
+fetch_to_file /tmp/filter/wapclick_all.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_wapclick_all
+cat /tmp/filter/wapclick_*.txt | awk -F\! '$1!="" { print $1 ;}' | csort -u | sed '1d'  > /tmp/filter/01_anti_wapclick.hostname
 #echo ""
 
 #Блокировка онлайн-казино
 echo "Загрузка листа... Содержит домена онлайн-казино..."
 #Azino
-wget -4 -nv -O /tmp/filter/01_azino.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_all_bets_are_off__azino7_all
+fetch_to_file /tmp/filter/01_azino.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_all_bets_are_off__azino7_all
 #1xbet
-wget -4 -nv -O /tmp/filter/01_1xbet.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_all_bets_are_off__1xbet_all
-cat /tmp/filter/01_{azino,1xbet}.txt | awk -F\! '$1!="" { print $1 ;}' | sort -T /root/ | uniq | sed '1d' > /tmp/filter/01_casino.hostname
+fetch_to_file /tmp/filter/01_1xbet.txt https://raw.githubusercontent.com/mtxadmin/ublock/master/hosts/subdomains/_all_bets_are_off__1xbet_all
+cat /tmp/filter/01_{azino,1xbet}.txt | awk -F\! '$1!="" { print $1 ;}' | csort -u | sed '1d' > /tmp/filter/01_casino.hostname
 echo ""
 echo "Блокировка рекламы"
-wget -4 -nv -O /tmp/filter/RUAdListBitBlock.hostname https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/RUAdListBitBlock.txt
-wget -4 -nv -O /tmp/filter/RUAdListBitBlock1.hostname https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/RUAdListCounters.txt
-wget -4 -nv -O /tmp/filter/RUAdListBitBlock2.hostname https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/RU-AdList.txt
-wget -4 -nv -O /tmp/filter/RUAdListBitBlock3.hostname https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/CountryCodesLists/Russia.txt
-wget -4 -nv -O /tmp/filter/RUAdListBitBlock4.txt https://raw.githubusercontent.com/parseword/nolovia/master/skel/hosts-government-malware.txt
-cat /tmp/filter/RUAdListBitBlock4.txt | sed '/#/d' | sed '/!/d' | sort -T /root/ | uniq > /tmp/filter/RUAdListBitBlock4.hostname
+fetch_to_file /tmp/filter/RUAdListBitBlock.hostname https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/RUAdListBitBlock.txt
+fetch_to_file /tmp/filter/RUAdListBitBlock1.hostname https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/RUAdListCounters.txt
+fetch_to_file /tmp/filter/RUAdListBitBlock2.hostname https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/RU-AdList.txt
+fetch_to_file /tmp/filter/RUAdListBitBlock3.hostname https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/CountryCodesLists/Russia.txt
+fetch_to_file /tmp/filter/RUAdListBitBlock4.txt https://raw.githubusercontent.com/parseword/nolovia/master/skel/hosts-government-malware.txt
+cat /tmp/filter/RUAdListBitBlock4.txt | sed -e '/#/d' -e '/!/d' | csort -u > /tmp/filter/RUAdListBitBlock4.hostname
 #wget -4 -nv -O /tmp/filter/RUAdListBitBlock5.txt https://block.energized.pro/blu/formats/domains.txt
 #cat /tmp/filter/RUAdListBitBlock5.txt | sed '/#/d' | sed '/!/d' | sort -T /root/ | uniq > /tmp/filter/RUAdListBitBlock5.hostname
-wget -4 -nv -O /tmp/filter/RUAdListBitBlock6.txt https://schakal.ru/hosts/alive_hosts.txt
-cat /tmp/filter/RUAdListBitBlock6.txt | sed '/#/d' | awk -F\# '$1!="" { print $1 ;}' | grep -i 0.0.0.0 | sed '/0.0.0.0 0.0.0.0/d' | sed 's/^0.0.0.0 //g' | sort -T /root/ | uniq > /tmp/filter/RUAdListBitBlock6.hostname
-wget -4 -nv -O /tmp/filter/RUAdListBitBlock7.txt https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardDNS.txt
-cat /tmp/filter/RUAdListBitBlock7.txt | sed '/#/d' | awk -F\# '$1!="" { print $1 ;}' | grep -i 0.0.0.0 | sed '/0.0.0.0 0.0.0.0/d' | sed 's/^0.0.0.0 //g' | sort -T /root/ | uniq > /tmp/filter/RUAdListBitBlock7.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/refs/heads/master/Filters/rules.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed '/\//d' | sed '/\*/d' | sed 's/\^//g' | sed 's/||//g' >> /tmp/filter/RUAdListBitBlock7.hostname
-sort -T /root/ /tmp/filter/RUAdListBitBlock7.hostname | uniq | sed 's/ /\n/g' | sed 's/ //g' | sed -r '/^\s*$/d' | sed 's/[<>]//g' | sed 's/^https\?:\/\///g' | sponge /tmp/filter/RUAdListBitBlock7.hostname
-curl --max-time 180 --retry-delay 3 --retry 5 -4s https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/AdGuard/AdvertisingLite/AdvertisingLite.txt | sed '/#/d' | sed 's/!//g' | sed 's/||//g' | sed 's/\^//g' | sed '/[А-Я]/d' | sed '/[а-я]/d' | sort -T /root/ | uniq > /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://gitlab.com/kowith337/PersonalFilterListCollection/raw/master/hosts/hosts_google_adservice_id.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://dl.comss.org/download/Comss-filters.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch_to_file /tmp/filter/RUAdListBitBlock6.txt https://schakal.ru/hosts/alive_hosts.txt
+cat /tmp/filter/RUAdListBitBlock6.txt | sed '/#/d' | awk -F\# '$1!="" { print $1 ;}' | grep -i 0.0.0.0 | sed -e '/0.0.0.0 0.0.0.0/d' -e 's/^0.0.0.0 //g' | csort -u > /tmp/filter/RUAdListBitBlock6.hostname
+fetch_to_file /tmp/filter/RUAdListBitBlock7.txt https://raw.githubusercontent.com/r-a-y/mobile-hosts/master/AdguardDNS.txt
+cat /tmp/filter/RUAdListBitBlock7.txt | sed '/#/d' | awk -F\# '$1!="" { print $1 ;}' | grep -i 0.0.0.0 | sed -e '/0.0.0.0 0.0.0.0/d' -e 's/^0.0.0.0 //g' | csort -u > /tmp/filter/RUAdListBitBlock7.hostname
+fetch https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/refs/heads/master/Filters/rules.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e '/\//d' -e '/\*/d' -e 's/\^//g' | sed 's/||//g' >> /tmp/filter/RUAdListBitBlock7.hostname
+csort -u /tmp/filter/RUAdListBitBlock7.hostname | sed -e 's/ /\n/g' -e 's/ //g' | sed -r '/^\s*$/d' | sed -e 's/[<>]//g' -e 's/^https\?:\/\///g' | sponge /tmp/filter/RUAdListBitBlock7.hostname
+fetch https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/AdGuard/AdvertisingLite/AdvertisingLite.txt | sed -e '/#/d' -e 's/!//g' -e 's/||//g' -e 's/\^//g' -e '/[А-Я]/d' -e '/[а-я]/d' | csort -u > /tmp/filter/AdvertisingLite.hostname
+fetch https://gitlab.com/kowith337/PersonalFilterListCollection/raw/master/hosts/hosts_google_adservice_id.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://dl.comss.org/download/Comss-filters.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
 #4PDA Community hosts blacklist
-wget -4q -nv -O - https://schakal.ru/hosts/hosts.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://schakal.ru/hosts/alive_hosts_ru_com.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://schakal.ru/hosts/alive_hosts_ru_com_zen.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/ABP-X-Files.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/RUAdListCounters.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/allendema/noplaylist/main/NoPlayList.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/austinheap/sophos-xg-block-lists/master/mvps-hosts-file.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/angelics/pfbng/master/ads/ads-domain-list.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/austinheap/sophos-xg-block-lists/master/spotifyads.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/uAssetsFilters.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV-AGH.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/|//g' | sed 's/@//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed '/*/d' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/refs/heads/master/android-tracking.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/|//g' | sed 's/@//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed '/*/d' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sort | uniq | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed '/ip6-/d' | sed '/255.255.255.255/d' | sed '/.localdomain/d' | sed '/fe80/d' | sed '/local/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/|//g' | sed 's/@//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed '/*/d' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sed 's/\t//g' | sed 's/ //g' | sort | uniq >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_15_DnsFilter/filter.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed '/ip6-/d' | sed '/255.255.255.255/d' | sed '/.localdomain/d' | sed '/fe80/d' | sed '/local/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/|//g' | sed 's/@//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed '/*/d' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sed 's/\t//g' | sed 's/ //g' | sort | uniq >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed '/ip6-/d' | sed '/255.255.255.255/d' | sed '/.localdomain/d' | sed '/fe80/d' | sed '/local/d' | sed 's/\^//g' | sed 's/||//g' | sed 's/|//g' | sed 's/@//g' | sed 's/127.0.0.1 localhost//g' | sed 's/::1 localhost//g' | sed 's/0.0.0.0 //g' | sed 's/127.0.0.1 //g' | sed '/*/d' | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sed 's/\t//g' | sed 's/ //g' | sort | uniq >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://www.cromite.org/filters/badmojr-1Hosts-master-Pro-adblock.txt | sed '/!/d' | sed 's/||//g' | sed 's/\^//g' | sed '/#/d' | sort | uniq >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/Adblock-YouTube-Ads.txt | sed '/!/d' | sed '/#/d' | sort | uniq >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://winhelp2002.mvps.org/hosts.txt | sed '/!/d' | sed '/#/d' | sed '/127.0.0.1/d' | sed -r '/^\s*$/d' | awk '{print $2}' | uniq | sort >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://adaway.org/hosts.txt | sed '/!/d' | sed '/#/d' | sed -r '/^\s*$/d' | awk '{print $2}' | uniq | sort >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://hostsfile.mine.nu/Hosts | sed '/!/d' | sed '/#/d' | sed '/127.0.0.1     localhost/d' | sed -r '/^\s*$/d' | awk '{print $2}' | uniq | sort >> /tmp/filter/AdvertisingLite.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/Kittyskj/FreeFromMi/refs/heads/main/hosts | sed '/!/d' | sed '/#/d' | sed '/^127.0.0.1/d' | sed '/^255.255.255.255/d' | sed '/^\:\:1/d' | sed '/^fe80\:\:1\%lo0/d' | sed '/^ff00::0/d' | sed '/^ff02::1/d' | sed '/^ff02::2/d' | sed '/^ff02::3/d' | sed '/0.0.0.0 0.0.0.0/d' | sed -r '/^\s*$/d' | awk '{print $2}' | sort | uniq >> /tmp/filter/AdvertisingLite.hostname
+fetch https://schakal.ru/hosts/hosts.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://schakal.ru/hosts/alive_hosts_ru_com.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://schakal.ru/hosts/alive_hosts_ru_com_zen.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/ABP-X-Files.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/RUAdListCounters.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/allendema/noplaylist/main/NoPlayList.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/austinheap/sophos-xg-block-lists/master/mvps-hosts-file.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/angelics/pfbng/master/ads/ads-domain-list.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/austinheap/sophos-xg-block-lists/master/spotifyads.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/uAssetsFilters.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV-AGH.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/refs/heads/master/android-tracking.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e '/ip6-/d' -e '/255.255.255.255/d' -e '/.localdomain/d' -e '/fe80/d' -e '/local/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' -e 's/\t//g' -e 's/ //g' | csort -u >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_15_DnsFilter/filter.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e '/ip6-/d' -e '/255.255.255.255/d' -e '/.localdomain/d' -e '/fe80/d' -e '/local/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' -e 's/\t//g' -e 's/ //g' | csort -u >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e '/ip6-/d' -e '/255.255.255.255/d' -e '/.localdomain/d' -e '/fe80/d' -e '/local/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' -e 's/\t//g' -e 's/ //g' | csort -u >> /tmp/filter/AdvertisingLite.hostname
+fetch https://www.cromite.org/filters/badmojr-1Hosts-master-Pro-adblock.txt | sed -e '/!/d' -e 's/||//g' -e 's/\^//g' -e '/#/d' | csort -u >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/Adblock-YouTube-Ads.txt | sed -e '/!/d' -e '/#/d' | csort -u >> /tmp/filter/AdvertisingLite.hostname
+fetch https://winhelp2002.mvps.org/hosts.txt | sed -e '/!/d' -e '/#/d' -e '/127.0.0.1/d' | sed -r '/^\s*$/d' | awk '{print $2}' | csort -u >> /tmp/filter/AdvertisingLite.hostname
+fetch https://adaway.org/hosts.txt | sed -e '/!/d' -e '/#/d' | sed -r '/^\s*$/d' | awk '{print $2}' | csort -u >> /tmp/filter/AdvertisingLite.hostname
+fetch https://hostsfile.mine.nu/Hosts | sed -e '/!/d' -e '/#/d' -e '/127.0.0.1     localhost/d' | sed -r '/^\s*$/d' | awk '{print $2}' | csort -u >> /tmp/filter/AdvertisingLite.hostname
+fetch https://raw.githubusercontent.com/Kittyskj/FreeFromMi/refs/heads/main/hosts | sed -e '/!/d' -e '/#/d' -e '/^127.0.0.1/d' -e '/^255.255.255.255/d' -e '/^\:\:1/d' -e '/^fe80\:\:1\%lo0/d' -e '/^ff00::0/d' -e '/^ff02::1/d' -e '/^ff02::2/d' -e '/^ff02::3/d' -e '/0.0.0.0 0.0.0.0/d' | sed -r '/^\s*$/d' | awk '{print $2}' | csort -u >> /tmp/filter/AdvertisingLite.hostname
 echo ""
 
 echo "Объеденение несколько списков в один список..."
@@ -181,22 +239,22 @@ cat /tmp/filter/*.hostname > /tmp/filter/unbound.hostname
 echo ""
 
 echo -e "\e[1;33mПовторно чистим на всякий пожарный случай...\033[0m"
-sed -i 's/^0.0.0.0//g' /tmp/filter/unbound.hostname
-sed -i 's/^127.0.0.1//g' /tmp/filter/unbound.hostname
-sed -i '/#/d' /tmp/filter/unbound.hostname
-sed -i 's/<\/*[^>]*>//g' /tmp/filter/unbound.hostname
-sed -i 's/\t//g' /tmp/filter/unbound.hostname
-sed -i '/\$/d' /tmp/filter/unbound.hostname
-sed -i '/^!/d' /tmp/filter/unbound.hostname
-sed -i '/^!!/d' /tmp/filter/unbound.hostname
-#Чистим от киррилитических доменов
-sed -i '/[А-Я]/d' /tmp/filter/unbound.hostname
-sed -i '/[а-я]/d' /tmp/filter/unbound.hostname
-#
-sed -i 's/^ *//g' /tmp/filter/unbound.hostname
-sed -i 's/ //g' /tmp/filter/unbound.hostname
-sort /tmp/filter/unbound.hostname -T /root/ | uniq | sponge /tmp/filter/unbound.hostname
-sed -i '1d' /tmp/filter/unbound.hostname
+# Чистим списки одним проходом sed вместо десятков перезаписей файла
+sed -i \
+    -e 's/^0.0.0.0//g' \
+    -e 's/^127.0.0.1//g' \
+    -e '/#/d' \
+    -e 's/<\/*[^>]*>//g' \
+    -e 's/\t//g' \
+    -e '/\$/d' \
+    -e '/^!/d' \
+    -e '/^!!/d' \
+    -e '/[А-Я]/d' \
+    -e '/[а-я]/d' \
+    -e 's/^ *//g' \
+    -e 's/ //g' \
+    /tmp/filter/unbound.hostname
+csort -u /tmp/filter/unbound.hostname | sed '1d' | sponge /tmp/filter/unbound.hostname
 #######
 ##Блокировка
 echo "iplogger.org
@@ -315,32 +373,32 @@ echo "s1814.frigateblocklist.com" >> /tmp/filter/unbound.hostname
 echo "s814.frigateblocklist.com" >> /tmp/filter/unbound.hostname
 echo "api.raygun.com" >> /tmp/filter/unbound.hostname
 #######
-sort /tmp/filter/unbound.hostname -T /root/ | uniq | sponge /tmp/filter/unbound.hostname
+csort -u /tmp/filter/unbound.hostname | sponge /tmp/filter/unbound.hostname
 
 echo "Загрузка белого листа"
-wget -4 -nv -O /tmp/filter/whitelist.hostname https://raw.githubusercontent.com/anudeepND/whitelist/master/domains/whitelist.txt
-wget -4q -nv -O - https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/firefox.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/banks.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/android.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/issues.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/mac.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/sensitive.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/windows.txt https://raw.githubusercontent.com/privacy-protection-tools/dead-horse/master/anti-ad-white-list.txt | sed '/\/\//d' | sed '/#/d' | sed '/\$/d' | sed 's/<\/*[^>]*>//g' | sort -T /root/ | uniq >> /tmp/filter/whitelist.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/Ultimate-Hosts-Blacklist/whitelist/master/domains.list | sed '/REG/d' | sed '/[0-9].[0-9].[0-9].[0-9]/d' | sed 's/ALL .//g' | sed '/ALL/d' | sed '/RZD/d' | sed '/[А-Я]/d' | sed '/[а-я]/d' >> /tmp/filter/whitelist.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/EnergizedProtection/unblock/master/basic/formats/dnsmasq.conf | grep -i server= | awk -F / '{print $2}' >> /tmp/filter/whitelist.hostname
+fetch_to_file /tmp/filter/whitelist.hostname https://raw.githubusercontent.com/anudeepND/whitelist/master/domains/whitelist.txt
+fetch https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/firefox.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/banks.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/android.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/issues.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/mac.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/sensitive.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/windows.txt https://raw.githubusercontent.com/privacy-protection-tools/dead-horse/master/anti-ad-white-list.txt | sed -e '/\/\//d' -e '/#/d' -e '/\$/d' -e 's/<\/*[^>]*>//g' | csort -u >> /tmp/filter/whitelist.hostname
+fetch https://raw.githubusercontent.com/Ultimate-Hosts-Blacklist/whitelist/master/domains.list | sed -e '/REG/d' -e '/[0-9].[0-9].[0-9].[0-9]/d' -e 's/ALL .//g' -e '/ALL/d' -e '/RZD/d' -e '/[А-Я]/d' | sed '/[а-я]/d' >> /tmp/filter/whitelist.hostname
+fetch https://raw.githubusercontent.com/EnergizedProtection/unblock/master/basic/formats/dnsmasq.conf | grep -i server= | awk -F / '{print $2}' >> /tmp/filter/whitelist.hostname
 echo ""
 cat /tmp/secret-list/whitelist.hostname >> /tmp/filter/whitelist.hostname
 rm -fvr /tmp/secret-list/
-sort -T /root/ /tmp/filter/whitelist.hostname | uniq | sed 's/ /\n/g' | sed 's/ //g' | sed -r '/^\s*$/d' | sed 's/[<>]//g' | sed 's/^https\?:\/\///g' | sponge /tmp/filter/whitelist.hostname
+csort -u /tmp/filter/whitelist.hostname | sed -e 's/ /\n/g' -e 's/ //g' | sed -r '/^\s*$/d' | sed -e 's/[<>]//g' -e 's/^https\?:\/\///g' | sponge /tmp/filter/whitelist.hostname
 ##Meta
-wget -4q -nv -O - https://raw.githubusercontent.com/antonme/ipnames/refs/heads/master/dns-facebook.txt | sed '/REG/d' | sed '/[0-9].[0-9].[0-9].[0-9]/d' | sed 's/ALL .//g' | sed '/ALL/d' | sed '/RZD/d' | sed '/[А-Я]/d' | sed '/[а-я]/d' >> /tmp/filter/whitelist.hostname
-wget -4q -nv -O - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Shadowrocket/Facebook/Facebook.list | sed '/USER-AGENT,/d' | sed '/DOMAIN-KEYWORD/d' | sed 's/ //g' | sed -r '/^\s*$/d' | sed '/!/d' | sed '/!!/d' | sed '/#/d' | sed 's/DOMAIN-SUFFIX,//g' | sed 's/^https\?:\/\///g' | sed '/IP-CIDR/d' | sed '/@/d' | sed 's/full://g' | sed '/:/d' | sed 's/DOMAIN,//g' | sed '/IP-ASN/d' >> /tmp/filter/whitelist.hostname
+fetch https://raw.githubusercontent.com/antonme/ipnames/refs/heads/master/dns-facebook.txt | sed -e '/REG/d' -e '/[0-9].[0-9].[0-9].[0-9]/d' -e 's/ALL .//g' -e '/ALL/d' -e '/RZD/d' -e '/[А-Я]/d' | sed '/[а-я]/d' >> /tmp/filter/whitelist.hostname
+fetch https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Shadowrocket/Facebook/Facebook.list | sed -e '/USER-AGENT,/d' -e '/DOMAIN-KEYWORD/d' -e 's/ //g' | sed -r '/^\s*$/d' | sed -e '/!/d' -e '/!!/d' -e '/#/d' -e 's/DOMAIN-SUFFIX,//g' -e 's/^https\?:\/\///g' -e '/IP-CIDR/d' -e '/@/d' -e 's/full://g' -e '/:/d' -e 's/DOMAIN,//g' | sed '/IP-ASN/d' >> /tmp/filter/whitelist.hostname
 ##Twitch
-wget -4q -nv -O - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Shadowrocket/Twitch/Twitch.list | sed '/USER-AGENT,/d' | sed '/DOMAIN-KEYWORD/d' | sed 's/ //g' | sed -r '/^\s*$/d' | sed '/!/d' | sed '/!!/d' | sed '/#/d' | sed 's/DOMAIN-SUFFIX,//g' | sed 's/^https\?:\/\///g' | sed '/IP-CIDR/d' | sed '/@/d' | sed 's/full://g' | sed '/:/d' | sed 's/DOMAIN,//g' | sed '/IP-ASN/d' >> /tmp/filter/whitelist.hostname
+fetch https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Shadowrocket/Twitch/Twitch.list | sed -e '/USER-AGENT,/d' -e '/DOMAIN-KEYWORD/d' -e 's/ //g' | sed -r '/^\s*$/d' | sed -e '/!/d' -e '/!!/d' -e '/#/d' -e 's/DOMAIN-SUFFIX,//g' -e 's/^https\?:\/\///g' -e '/IP-CIDR/d' -e '/@/d' -e 's/full://g' -e '/:/d' -e 's/DOMAIN,//g' | sed '/IP-ASN/d' >> /tmp/filter/whitelist.hostname
 ##Instagramm
-wget -4q -nv -O - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Shadowrocket/Instagram/Instagram.list | sed '/USER-AGENT,/d' | sed '/DOMAIN-KEYWORD/d' | sed 's/ //g' | sed -r '/^\s*$/d' | sed '/!/d' | sed '/!!/d' | sed '/#/d' | sed 's/DOMAIN-SUFFIX,//g' | sed 's/^https\?:\/\///g' | sed '/IP-CIDR/d' | sed '/@/d' | sed 's/full://g' | sed '/:/d' | sed 's/DOMAIN,//g' | sed '/IP-ASN/d' >> /tmp/filter/whitelist.hostname
+fetch https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Shadowrocket/Instagram/Instagram.list | sed -e '/USER-AGENT,/d' -e '/DOMAIN-KEYWORD/d' -e 's/ //g' | sed -r '/^\s*$/d' | sed -e '/!/d' -e '/!!/d' -e '/#/d' -e 's/DOMAIN-SUFFIX,//g' -e 's/^https\?:\/\///g' -e '/IP-CIDR/d' -e '/@/d' -e 's/full://g' -e '/:/d' -e 's/DOMAIN,//g' | sed '/IP-ASN/d' >> /tmp/filter/whitelist.hostname
 ##Twitter
-wget -4q -nv -O - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Shadowrocket/Twitter/Twitter.list | sed '/USER-AGENT,/d' | sed '/DOMAIN-KEYWORD/d' | sed 's/ //g' | sed -r '/^\s*$/d' | sed '/!/d' | sed '/!!/d' | sed '/#/d' | sed 's/DOMAIN-SUFFIX,//g' | sed 's/^https\?:\/\///g' | sed '/IP-CIDR/d' | sed '/@/d' | sed 's/full://g' | sed '/:/d' | sed 's/DOMAIN,//g' | sed '/IP-ASN/d' >> /tmp/filter/whitelist.hostname
+fetch https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Shadowrocket/Twitter/Twitter.list | sed -e '/USER-AGENT,/d' -e '/DOMAIN-KEYWORD/d' -e 's/ //g' | sed -r '/^\s*$/d' | sed -e '/!/d' -e '/!!/d' -e '/#/d' -e 's/DOMAIN-SUFFIX,//g' -e 's/^https\?:\/\///g' -e '/IP-CIDR/d' -e '/@/d' -e 's/full://g' -e '/:/d' -e 's/DOMAIN,//g' | sed '/IP-ASN/d' >> /tmp/filter/whitelist.hostname
 ##GitHub
-wget -4q -nv -O - https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Shadowrocket/GitHub/GitHub.list | sed '/USER-AGENT,/d' | sed '/DOMAIN-KEYWORD/d' | sed 's/ //g' | sed -r '/^\s*$/d' | sed '/!/d' | sed '/!!/d' | sed '/#/d' | sed 's/DOMAIN-SUFFIX,//g' | sed 's/^https\?:\/\///g' | sed '/IP-CIDR/d' | sed '/@/d' | sed 's/full://g' | sed '/:/d' | sed 's/DOMAIN,//g' | sed '/IP-ASN/d' >> /tmp/filter/whitelist.hostname
+fetch https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Shadowrocket/GitHub/GitHub.list | sed -e '/USER-AGENT,/d' -e '/DOMAIN-KEYWORD/d' -e 's/ //g' | sed -r '/^\s*$/d' | sed -e '/!/d' -e '/!!/d' -e '/#/d' -e 's/DOMAIN-SUFFIX,//g' -e 's/^https\?:\/\///g' -e '/IP-CIDR/d' -e '/@/d' -e 's/full://g' -e '/:/d' -e 's/DOMAIN,//g' | sed '/IP-ASN/d' >> /tmp/filter/whitelist.hostname
 #Porn Suite
-wget -4q -nv -O - https://raw.githubusercontent.com/Sinfonietta/hostfiles/master/pornography-hosts | sed 's/127.0.0.1//g' | sed 's/0.0.0.0//g' | sed 's/\t//g' | sed 's/ //g' | sort | uniq >> /tmp/filter/whitelist.hostname
+fetch https://raw.githubusercontent.com/Sinfonietta/hostfiles/master/pornography-hosts | sed -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' -e 's/\t//g' -e 's/ //g' | csort -u >> /tmp/filter/whitelist.hostname
 #CDN Whiting list
-wget -4q -nv -O - https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Whitelists/Whitelist | awk '{print $1}' | sed '/#/d' | sed 's/\t//g' | sed 's/ //g' | sort | uniq >> /tmp/filter/whitelist.hostname
+fetch https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Whitelists/Whitelist | awk '{print $1}' | sed -e '/#/d' -e 's/\t//g' -e 's/ //g' | csort -u >> /tmp/filter/whitelist.hostname
 echo ""
 
 ###
@@ -527,14 +585,9 @@ mc.yandex.ru" >> /tmp/filter/whitelist.hostname
 ###
 ###
 #Чистим от киррилитиcческих доменов
-sed -i '/[А-Я]/d' /tmp/filter/whitelist.hostname
-sed -i '/[а-я]/d' /tmp/filter/whitelist.hostname
-#sed -i 's/^ *//g' /tmp/filter/whitelist.hostname
-sed -i 's/ //g' /tmp/filter/whitelist.hostname #Чистим от пробелов
-sed -i '/\$/d' /tmp/filter/whitelist.hostname
-sed -i '1d' /tmp/filter/whitelist.hostname
-sort /tmp/filter/whitelist.hostname -T /root/ | uniq | sponge /tmp/filter/whitelist.hostname
-sed -i '1d' /tmp/filter/whitelist.hostname
+#Чистим от киррилитических доменов и пробелов
+sed -i -e '/[А-Я]/d' -e '/[а-я]/d' -e 's/ //g' -e '/\$/d' /tmp/filter/whitelist.hostname
+sed '1d' /tmp/filter/whitelist.hostname | csort -u | sed '1d' | sponge /tmp/filter/whitelist.hostname
 echo "Сливаем списки, которые в HOME... (Если есть и не пусты)"
 if [[ -f /home/"$USERNAME"/whitelist.txt ]]; then
     if [[ -s /home/"$USERNAME"/whitelist.txt ]]; then
@@ -558,163 +611,178 @@ fi
 ###
 echo ""
 echo "Сортируем списки..."
-sort /tmp/filter/unbound.hostname -T /root/ | uniq | sponge /tmp/filter/unbound.hostname.sort
-mv /tmp/filter/unbound.hostname.sort /tmp/filter/unbound.hostname
-dos2unix /tmp/filter/unbound.hostname
-sed -i 's/ /\n/g' /tmp/filter/unbound.hostname
-sed -i 's/ //g' /tmp/filter/unbound.hostname
-sed -i -r '/^\s*$/d' /tmp/filter/unbound.hostname
-sed -i 's/[<>]//g' /tmp/filter/unbound.hostname
-sed -i 's/^https\?:\/\///g' /tmp/filter/unbound.hostname
-sed -i '/[А-Я]/d' /tmp/filter/unbound.hostname
-sed -i '/[а-я]/d' /tmp/filter/unbound.hostname
-sed -i 's/\t//g' /tmp/filter/unbound.hostname
-sed -i '/^!/d' /tmp/filter/unbound.hostname
-sed -i '/^!!/d' /tmp/filter/unbound.hostname
-sed -i '/\$/d' /tmp/filter/unbound.hostname
-sed -i '1d' /tmp/filter/unbound.hostname
+csort -u /tmp/filter/unbound.hostname | sponge /tmp/filter/unbound.hostname
+dos2unix -q /tmp/filter/unbound.hostname
+sed 's/ /\n/g' /tmp/filter/unbound.hostname \
+    | sed -E \
+        -e 's/ //g' \
+        -e '/^\s*$/d' \
+        -e 's/[<>]//g' \
+        -e 's/^https?:\/\///g' \
+        -e '/[А-Я]/d' \
+        -e '/[а-я]/d' \
+        -e 's/\t//g' \
+        -e '/^!/d' \
+        -e '/^!!/d' \
+        -e '/\$/d' \
+    | sed '1d' \
+    | sponge /tmp/filter/unbound.hostname
+# После разбиения/чистки строки могли потерять сортировку — сортируем перед comm
+csort -u /tmp/filter/unbound.hostname | sponge /tmp/filter/unbound.hostname
 
-sort /tmp/filter/whitelist.hostname -T /root/ | uniq | sponge /tmp/filter/whitelist.hostname.sort
-mv /tmp/filter/whitelist.hostname.sort /tmp/filter/whitelist.hostname
-dos2unix /tmp/filter/whitelist.hostname
-sed -i 's/ /\n/g' /tmp/filter/whitelist.hostname
-sed -i 's/ //g' /tmp/filter/whitelist.hostname
-sed -i -r '/^\s*$/d' /tmp/filter/whitelist.hostname
-sed -i 's/[<>]//g' /tmp/filter/whitelist.hostname
-sed -i 's/^https\?:\/\///g' /tmp/filter/whitelist.hostname
-sed -i '/[А-Я]/d' /tmp/filter/whitelist.hostname
-sed -i '/[а-я]/d' /tmp/filter/whitelist.hostname
-sed -i 's/\t//g' /tmp/filter/whitelist.hostname
-sed -i '/^!/d' /tmp/filter/whitelist.hostname
-sed -i '/^!!/d' /tmp/filter/whitelist.hostname
-sed -i '/\$/d' /tmp/filter/whitelist.hostname
-sed -i '1d' /tmp/filter/whitelist.hostname
+csort -u /tmp/filter/whitelist.hostname | sponge /tmp/filter/whitelist.hostname
+dos2unix -q /tmp/filter/whitelist.hostname
+sed 's/ /\n/g' /tmp/filter/whitelist.hostname \
+    | sed -E \
+        -e 's/ //g' \
+        -e '/^\s*$/d' \
+        -e 's/[<>]//g' \
+        -e 's/^https?:\/\///g' \
+        -e '/[А-Я]/d' \
+        -e '/[а-я]/d' \
+        -e 's/\t//g' \
+        -e '/^!/d' \
+        -e '/^!!/d' \
+        -e '/\$/d' \
+    | sed '1d' \
+    | sponge /tmp/filter/whitelist.hostname
+csort -u /tmp/filter/whitelist.hostname | sponge /tmp/filter/whitelist.hostname
 
 echo ""
 echo "Сливаем два списка предварительно отсортируем их в новый список идёт только разница"
-/usr/bin/diff -y -B /tmp/filter/unbound.hostname /tmp/filter/whitelist.hostname | grep -iE '(<)' | sed 's/[<>]//g' | sed 's/ //g' > /tmp/01_unbound_filters.hostname
-#comm -23 /tmp/filter/unbound.hostname /tmp/filter/whitelist.hostname > /tmp/01_unbound_filters.hostname
-sort /tmp/01_unbound_filters.hostname -T /root/ | uniq | sponge /tmp/01_unbound_filters.hostname
-dos2unix /tmp/01_unbound_filters.hostname
-sed -i 's/ /\n/g' /tmp/01_unbound_filters.hostname
-sed -i 's/ //g' /tmp/01_unbound_filters.hostname
-sed -i -r '/^\s*$/d' /tmp/01_unbound_filters.hostname
-sed -i 's/[<>]//g' /tmp/01_unbound_filters.hostname
-sed -i 's/^https\?:\/\///g' /tmp/01_unbound_filters.hostname
-sed -i '/[А-Я]/d' /tmp/01_unbound_filters.hostname
-sed -i '/[а-я]/d' /tmp/01_unbound_filters.hostname
-sed -i 's/\t//g' /tmp/01_unbound_filters.hostname
-sed -i '/^!/d' /tmp/01_unbound_filters.hostname
-sed -i '/^!!/d' /tmp/01_unbound_filters.hostname
-sed -i '1d' /tmp/01_unbound_filters.hostname
+LC_ALL=C comm -23 /tmp/filter/unbound.hostname /tmp/filter/whitelist.hostname > /tmp/01_unbound_filters.hostname
+csort -u /tmp/01_unbound_filters.hostname | sponge /tmp/01_unbound_filters.hostname
+dos2unix -q /tmp/01_unbound_filters.hostname
+sed 's/ /\n/g' /tmp/01_unbound_filters.hostname \
+    | sed -E \
+        -e 's/ //g' \
+        -e '/^\s*$/d' \
+        -e 's/[<>]//g' \
+        -e 's/^https?:\/\///g' \
+        -e '/[А-Я]/d' \
+        -e '/[а-я]/d' \
+        -e 's/\t//g' \
+        -e '/^!/d' \
+        -e '/^!!/d' \
+    | sed '1d' \
+    | sponge /tmp/01_unbound_filters.hostname
 echo ""
 #
-sed -i '/twitter.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/x.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/twitch.tv/d' /tmp/01_unbound_filters.hostname
-sed -i '/twitch.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/twitchcdn.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/fastly.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/windows.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/cloudflareinsights.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/ttvnw.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/tinkoff.ru/d' /tmp/01_unbound_filters.hostname
-sed -i '/ltkarta.ru/d' /tmp/01_unbound_filters.hostname
-sed -i '/tricolor.ru/d' /tmp/01_unbound_filters.hostname
-sed -i '/^digiseller.ru/d' /tmp/01_unbound_filters.hostname
-sed -i '/^api.digiseller.ru/d' /tmp/01_unbound_filters.hostname
-sed -i '/googlevideo.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/avito.ru/d' /tmp/01_unbound_filters.hostname
-sed -i '/z-lib.id/d' /tmp/01_unbound_filters.hostname
-sed -i '/osm.wifly.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/wifly.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/xhcdn.com/d' /tmp/01_unbound_filters.hostname
+# Удаляем строки по списку шаблонов (grep -f быстрее sed с десятками -e)
+grep -v -f <(printf '%s\n' \
+    'twitter.com' \
+    'x.com' \
+    'twitch.tv' \
+    'twitch.com' \
+    'twitchcdn.net' \
+    'fastly.net' \
+    'windows.net' \
+    'cloudflareinsights.com' \
+    'ttvnw.net' \
+    'tinkoff.ru' \
+    'ltkarta.ru' \
+    'tricolor.ru' \
+    '^digiseller.ru' \
+    '^api.digiseller.ru' \
+    'googlevideo.com' \
+    'avito.ru' \
+    'z-lib.id' \
+    'osm.wifly.net' \
+    'wifly.net' \
+    'xhcdn.com'
+) /tmp/01_unbound_filters.hostname | sponge /tmp/01_unbound_filters.hostname
 ##CDN
-sed -i '/akamaihd.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/akamaized.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/amazonaws.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/mixpanel.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/avataaars.io/d' /tmp/01_unbound_filters.hostname
-sed -i '/azureedge.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/bootstrapcdn.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/bugsnag.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/changelog.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/paddle.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/polyfill.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/polyfill.io/d' /tmp/01_unbound_filters.hostname
-sed -i '/cloudflare.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/cloudfront.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/jquery.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/edgesuite.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/devmate.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/dropboxstatic.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/fastly.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/fbcdn.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/soundcloud.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/fiplabcdn.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/firebaseio.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/googleapis.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/gstatic.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/gfx.ms/d' /tmp/01_unbound_filters.hostname
-sed -i '/ggpht.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/ghbtns.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/githubusercontent.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/googleusercontent.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/googlevideo.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/gravatar.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/gvt1.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/helpscout.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/hockeyapp.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/icloud-content.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/images-amazon.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/imgix.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/intercom.io/d' /tmp/01_unbound_filters.hostname
-sed -i '/intercomassets.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/intercomcdn.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/kxcdn.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/local.adguard.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/adguard.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/loggly.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/media-amazon.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/msecnd.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/msedge.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/notion-static.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/paddle.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/paddleapi.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/pscdn.co/d' /tmp/01_unbound_filters.hostname
-sed -i '/pusher.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/query.yahoo.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/rackcdn.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/raw.github.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/raw.githubusercontent.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/raygun.io/d' /tmp/01_unbound_filters.hostname
-sed -i '/replies.io/d' /tmp/01_unbound_filters.hostname
-sed -i '/res.cloudinary.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/scdn.co/d' /tmp/01_unbound_filters.hostname
-sed -i '/sentry.io/d' /tmp/01_unbound_filters.hostname
-sed -i '/sndcdn.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/ssl-images-amazon.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/statuspage.io/d' /tmp/01_unbound_filters.hostname
-sed -i '/tinyfac.es/d' /tmp/01_unbound_filters.hostname
-sed -i '/twimg.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/typekit.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/vsassets.io/d' /tmp/01_unbound_filters.hostname
-sed -i '/vscode-update.azurewebsites.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/ytimg.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/^yastatic.net/d' /tmp/01_unbound_filters.hostname
-sed -i '/aviasales\.ru/d' /tmp/01_unbound_filters.hostname
+# Удаляем строки по списку шаблонов (grep -f быстрее sed с десятками -e)
+grep -v -f <(printf '%s\n' \
+    'akamaihd.net' \
+    'akamaized.net' \
+    'amazonaws.com' \
+    'mixpanel.com' \
+    'avataaars.io' \
+    'azureedge.net' \
+    'bootstrapcdn.com' \
+    'bugsnag.com' \
+    'changelog.com' \
+    'paddle.com' \
+    'polyfill.com' \
+    'polyfill.io' \
+    'cloudflare.com' \
+    'cloudfront.net' \
+    'jquery.com' \
+    'edgesuite.net' \
+    'devmate.com' \
+    'dropboxstatic.com' \
+    'fastly.net' \
+    'fbcdn.net' \
+    'soundcloud.com' \
+    'fiplabcdn.com' \
+    'firebaseio.com' \
+    'googleapis.com' \
+    'gstatic.com' \
+    'gfx.ms' \
+    'ggpht.com' \
+    'ghbtns.com' \
+    'githubusercontent.com' \
+    'googleusercontent.com' \
+    'googlevideo.com' \
+    'gravatar.com' \
+    'gvt1.com' \
+    'helpscout.net' \
+    'hockeyapp.net' \
+    'icloud-content.com' \
+    'images-amazon.com' \
+    'imgix.net' \
+    'intercom.io' \
+    'intercomassets.com' \
+    'intercomcdn.com' \
+    'kxcdn.com' \
+    'local.adguard.com' \
+    'adguard.com' \
+    'loggly.com' \
+    'media-amazon.com' \
+    'msecnd.net' \
+    'msedge.net' \
+    'notion-static.com' \
+    'paddle.com' \
+    'paddleapi.com' \
+    'pscdn.co' \
+    'pusher.com' \
+    'query.yahoo.com' \
+    'rackcdn.com' \
+    'raw.github.com' \
+    'raw.githubusercontent.com' \
+    'raygun.io' \
+    'replies.io' \
+    'res.cloudinary.com' \
+    'scdn.co' \
+    'sentry.io' \
+    'sndcdn.com' \
+    'ssl-images-amazon.com' \
+    'statuspage.io' \
+    'tinyfac.es' \
+    'twimg.com' \
+    'typekit.net' \
+    'vsassets.io' \
+    'vscode-update.azurewebsites.net' \
+    'ytimg.com' \
+    '^yastatic.net' \
+    'aviasales\.ru'
+) /tmp/01_unbound_filters.hostname | sponge /tmp/01_unbound_filters.hostname
 ##
-sed -i '/ipv6-test\.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/cse\.google\.com/d' /tmp/01_unbound_filters.hostname
-sed -i '/securitylab\.ru/d' /tmp/01_unbound_filters.hostname
-sed -i '/irr\.ru/d' /tmp/01_unbound_filters.hostname
-sed -i '/spb\.ru/d' /tmp/01_unbound_filters.hostname
-sed -i '/||spb.ru\^/d' /tmp/01_unbound_filters.hostname
-sed -i '/spb/d' /tmp/01_unbound_filters.hostname
-sed -i '/github.com/d' /tmp/01_unbound_filters.hostname
+# Удаляем строки по списку шаблонов (grep -f быстрее sed с десятками -e)
+grep -v -f <(printf '%s\n' \
+    'ipv6-test\.com' \
+    'cse\.google\.com' \
+    'securitylab\.ru' \
+    'irr\.ru' \
+    'spb\.ru' \
+    '||spb.ru\^' \
+    'spb' \
+    'github.com'
+) /tmp/01_unbound_filters.hostname | sponge /tmp/01_unbound_filters.hostname
 #
 
-cat /tmp/01_unbound_filters.hostname | sort -T /root/ | uniq | awk -F="" '{ print "0.0.0.0" " " $1}' > /etc/dnsmasq.d/hosts
+csort -u /tmp/01_unbound_filters.hostname | awk -F="" '{ print "0.0.0.0" " " $1}' > /etc/dnsmasq.d/hosts
 
 echo ""
 echo "Удаление загруженых листов..."
@@ -737,69 +805,72 @@ print_date=$(date -u +"%d %b %Y %H:%M UTC")
 echo -e "!Title: Users filter you-oops-dev\n!Last modified: ${print_date}\n!Expires: 1 hours\n!Records: ${count_line}\n" | tee ${HOME_GITHUB}/ublock_origin_hosts.txt
 cat /etc/dnsmasq.d/hosts >> ${HOME_GITHUB}/ublock_origin_hosts.txt
 #Create list for Adblock Plus (cromite) and uBlock Origin
-wget -4q -nv -O - https://raw.githubusercontent.com/eEIi0A5L/adblock_filter/master/youtube_wo_tonikaku_filter.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' > ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/kbinani/adblock-youtube-ads/master/signed.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://easylist-downloads.adblockplus.org/ruadlist+easylist.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/DandelionSprout/adfilt/master/AdGuard%20Home%20Compilation%20List/AdGuardHomeCompilationList.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://www.cromite.org/filters/badblock_lite.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://www.cromite.org/filters/ruadlist.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/uazo/cromite/refs/heads/master/tools/filters/experimental-cromite-filters.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://www.cromite.org/filters/abp-filters-anti-cv.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://www.cromite.org/filters/badmojr-1Hosts-master-Pro-adblock.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://www.cromite.org/filters/global-filters.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://www.cromite.org/filters/fanboy-notifications.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://www.cromite.org/filters/easyprivacy.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://www.i-dont-care-about-cookies.eu/abp/ | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://easylist-downloads.adblockplus.org/ruadlist-minified.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://gitlab.com/eyeo/anti-cv/abp-filters-anti-cv/-/raw/master/russian.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/pafnuty/onlineConsultantBlocker/master/online-consultant.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/duskwuff/syndicationblock/master/filters.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/DandelionSprout/adfilt/master/AntiMV3List.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/DandelionSprout/adfilt/master/stayingonbrowser/Staying%20On%20The%20Phone%20Browser | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/Spam404/lists/master/adblock-list.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://mkb2091.github.io/blockconvert/output/adblock.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://secure.fanboy.co.nz/fanboy-cookiemonster.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/caffeinewriter/DontPushMe/master/filterlist.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/Hubird-au/Adversity/master/Adversity.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/T4Tea/ADPMobileFilter/master/ADPMobileFilter.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-wget -4q -nv -O - https://raw.githubusercontent.com/Zalexanninev15/NoADS_RU/refs/heads/main/ads_list.txt | sed '/!/d' | sed '/\[Adblock Plus/d' | sed 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/eEIi0A5L/adblock_filter/master/youtube_wo_tonikaku_filter.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' > ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/kbinani/adblock-youtube-ads/master/signed.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://easylist-downloads.adblockplus.org/ruadlist+easylist.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/DandelionSprout/adfilt/master/AdGuard%20Home%20Compilation%20List/AdGuardHomeCompilationList.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://www.cromite.org/filters/badblock_lite.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://www.cromite.org/filters/ruadlist.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/uazo/cromite/refs/heads/master/tools/filters/experimental-cromite-filters.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://www.cromite.org/filters/abp-filters-anti-cv.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://www.cromite.org/filters/badmojr-1Hosts-master-Pro-adblock.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://www.cromite.org/filters/global-filters.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://www.cromite.org/filters/fanboy-notifications.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://www.cromite.org/filters/easyprivacy.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://www.i-dont-care-about-cookies.eu/abp/ | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://easylist-downloads.adblockplus.org/ruadlist-minified.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://gitlab.com/eyeo/anti-cv/abp-filters-anti-cv/-/raw/master/russian.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/pafnuty/onlineConsultantBlocker/master/online-consultant.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/duskwuff/syndicationblock/master/filters.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/DandelionSprout/adfilt/master/AntiMV3List.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/DandelionSprout/adfilt/master/stayingonbrowser/Staying%20On%20The%20Phone%20Browser | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/Spam404/lists/master/adblock-list.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://mkb2091.github.io/blockconvert/output/adblock.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://secure.fanboy.co.nz/fanboy-cookiemonster.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/caffeinewriter/DontPushMe/master/filterlist.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/Hubird-au/Adversity/master/Adversity.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/T4Tea/ADPMobileFilter/master/ADPMobileFilter.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
+fetch https://raw.githubusercontent.com/Zalexanninev15/NoADS_RU/refs/heads/main/ads_list.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
 #
 #Fixing list
-sed -i '/\?action=opensearch/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/www.google.com\/complete/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/google.com\/complete/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/www.google.ru\/complete/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/google.ru\/complete/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/youtube\.com\/api\/stats/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/www\.youtube\.com\/api\/stats/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||www\.youtube.com\/api\/stats/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||youtube.com\/api\/stats/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||www\.youtube.com\/api\/stats\//d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||youtube.com\/api\/stats\//d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/dnsleaktest\.com/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/\/matomo\.js/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/cse\.google\.com/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||cdn2.ozone.ru\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||xapi.ozon.ru\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||ir-3.ozone.ru\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||5ka.ru\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||uptodown.com\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||maxmind.com\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||nowa.cc\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||toptracker.ru\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||tapochek.net\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||hidemy.name\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||ir.ozone.ru\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||sourceforge.net\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||sourceforge.io\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||ipv6-test.com\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||github.com\^/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||ytimg\.com\/generate_204/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/||i\.ytimg\.com\/generate_204/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/PHPSESSID/d' ${HOME_GITHUB}/ublock_origin_abp.temp
-sed -i '/\/matomo.php/d' ${HOME_GITHUB}/ublock_origin_abp.temp
+# Удаляем строки по списку шаблонов (grep -f быстрее sed с десятками -e)
+grep -v -f <(printf '%s\n' \
+    '?action=opensearch' \
+    'www.google.com/complete' \
+    'google.com/complete' \
+    'www.google.ru/complete' \
+    'google.ru/complete' \
+    'youtube\.com/api/stats' \
+    'www\.youtube\.com/api/stats' \
+    '||www\.youtube.com/api/stats' \
+    '||youtube.com/api/stats' \
+    '||www\.youtube.com/api/stats/' \
+    '||youtube.com/api/stats/' \
+    'dnsleaktest\.com' \
+    '/matomo\.js' \
+    'cse\.google\.com' \
+    '||cdn2.ozone.ru\^' \
+    '||xapi.ozon.ru\^' \
+    '||ir-3.ozone.ru\^' \
+    '||5ka.ru\^' \
+    '||uptodown.com\^' \
+    '||maxmind.com\^' \
+    '||nowa.cc\^' \
+    '||toptracker.ru\^' \
+    '||tapochek.net\^' \
+    '||hidemy.name\^' \
+    '||ir.ozone.ru\^' \
+    '||sourceforge.net\^' \
+    '||sourceforge.io\^' \
+    '||ipv6-test.com\^' \
+    '||github.com\^' \
+    '||ytimg\.com/generate_204' \
+    '||i\.ytimg\.com/generate_204' \
+    'PHPSESSID' \
+    '/matomo.php'
+) ${HOME_GITHUB}/ublock_origin_abp.temp | sponge ${HOME_GITHUB}/ublock_origin_abp.temp
 #
-sort -T /root/ ${HOME_GITHUB}/ublock_origin_abp.temp | uniq > ${HOME_GITHUB}/ublock_origin_abp.temp.2 && mv -f ${HOME_GITHUB}/ublock_origin_abp.temp.2 ${HOME_GITHUB}/ublock_origin_abp.temp
+csort -u ${HOME_GITHUB}/ublock_origin_abp.temp > ${HOME_GITHUB}/ublock_origin_abp.temp.2 && mv -f ${HOME_GITHUB}/ublock_origin_abp.temp.2 ${HOME_GITHUB}/ublock_origin_abp.temp
 
 count_line=$(cat ${HOME_GITHUB}/ublock_origin_abp.temp | wc -l)
 print_date=$(date -u +"%d %b %Y %H:%M UTC")
