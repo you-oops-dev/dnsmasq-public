@@ -14,6 +14,9 @@ export CHARSET=UTF-8
 
 # Сетевые запросы: ограничиваем время ожидания и число повторов,
 # чтобы один недоступный источник не подвешивал весь job.
+# Мёртвые источники (404/410/недоступные) исключены, повторяющиеся URL
+# загружаются один раз, файлы из одного небольшого репозитория берутся
+# из одного архива; --compressed уменьшает объём трафика.
 FETCH_CONNECT_TIMEOUT="${FETCH_CONNECT_TIMEOUT:-10}"
 FETCH_MAX_TIME="${FETCH_MAX_TIME:-180}"
 FETCH_RETRIES="${FETCH_RETRIES:-3}"
@@ -21,7 +24,7 @@ FETCH_RETRIES="${FETCH_RETRIES:-3}"
 fetch() {
     local rc=0 url
     for url in "$@"; do
-        if ! curl -fsSL -4 \
+        if ! curl -fsSL -4 --compressed \
             --connect-timeout "$FETCH_CONNECT_TIMEOUT" \
             --max-time "$FETCH_MAX_TIME" \
             --retry "$FETCH_RETRIES" \
@@ -91,22 +94,15 @@ fi
 echo ""
 
 mkdir -pv /tmp/filter/
-echo "Загрузка листа... Содержит домена трекеров"
-fetch_to_file /tmp/filter/Airelle-trc.hostname https://v.firebog.net/hosts/Airelle-trc.txt
-echo ""
-
 echo "YouTube ads block..."
-fetch https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/Adblock-YouTube-Ads.txt | awk -F\# '$1!="" { print $1 ;}' | sed '/#/d' | csort -u > /tmp/filter/youtube_ads.hostname
+fetch_to_file /tmp/filter/Adblock-YouTube-Ads.raw https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/Adblock-YouTube-Ads.txt
+cat /tmp/filter/Adblock-YouTube-Ads.raw | awk -F\# '$1!="" { print $1 ;}' | sed '/#/d' | csort -u > /tmp/filter/youtube_ads.hostname
 
 echo "Загрузка листа... Содержит домена трекеров"
 fetch_to_dir /tmp/filter/ https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/hosts/spy.txt
 sed -i '/vortex.data.microsoft.com/d; /vortex-win.data.microsoft.com/d' /tmp/filter/spy.txt
 cat /tmp/filter/spy.txt | awk -F\# '$1!="" { print $1 ;}' | awk '{print $2}' > /tmp/filter/spy.hostname
 echo ""
-
-fetch_to_dir /tmp/filter/ https://bitbucket.org/ethanr/dns-blacklists/raw/8575c9f96e5b4a1308f2f12394abd86d0927a4a0/bad_lists/Mandiant_APT1_Report_Appendix_D.txt
-cat /tmp/filter/Mandiant_APT1_Report_Appendix_D.txt | sed '/#/d' | csort -u > /tmp/filter/Mandiant_APT1_Report_Appendix_D.hostname
-rm -fv /tmp/filter/Mandiant_APT1_Report_Appendix_D.txt
 
 fetch https://raw.githubusercontent.com/FadeMind/hosts.extras/master/add.Risk/hosts | sed -e 's/0.0.0.0 //g' -e '/#/d' | csort -u > /tmp/filter/add_Risk.hostname
 
@@ -125,15 +121,6 @@ fetch https://raw.githubusercontent.com/blocklistproject/Lists/master/scam.txt |
 echo "Загрузка список хостов TikTok (но не включаем его)"
 fetch_to_dir /tmp/filter/ https://raw.githubusercontent.com/d43m0nhLInt3r/socialblocklists/master/TikTok/tiktokblocklistWithoutRegex.txt
 cat /tmp/filter/tiktokblocklistWithoutRegex.txt | awk '{print $2}' > /tmp/filter/tiktok_block.hostname_off
-echo ""
-
-echo "Загрузка листа... Содержит домена вредоностных сайтов с вредоностным ПО..."
-fetch_to_dir /tmp/filter/ https://urlhaus.abuse.ch/downloads/hostfile/
-#Конвертирование DOS>UTF-8
-tr -d '\r' < /tmp/filter/index.html > /tmp/filter/index.utf8
-rm /tmp/filter/index.html
-cat /tmp/filter/index.utf8 | awk -F\# '$1!="" { print $1 ;}' | grep -i 127.0.0.1 | awk '{print $2}' > /tmp/filter/index.hostname
-rm /tmp/filter/index.utf8
 echo ""
 
 #echo "Загрузка листа... Содержит домена вредоностных сайтов с вредоностным ПО..." #Майнинг браузерный (нужно парсить было без стало с ним)
@@ -215,22 +202,21 @@ fetch https://schakal.ru/hosts/hosts.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e
 fetch https://schakal.ru/hosts/alive_hosts_ru_com.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
 fetch https://schakal.ru/hosts/alive_hosts_ru_com_zen.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
 fetch https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/ABP-X-Files.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-fetch https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/RUAdListCounters.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+cat /tmp/filter/RUAdListBitBlock1.hostname | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
 fetch https://raw.githubusercontent.com/allendema/noplaylist/main/NoPlayList.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
 fetch https://raw.githubusercontent.com/austinheap/sophos-xg-block-lists/master/mvps-hosts-file.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
 fetch https://raw.githubusercontent.com/angelics/pfbng/master/ads/ads-domain-list.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
 fetch https://raw.githubusercontent.com/austinheap/sophos-xg-block-lists/master/spotifyads.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
 fetch https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/uAssetsFilters.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-fetch https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV-AGH.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
-fetch https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/refs/heads/master/android-tracking.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+fetch_to_file /tmp/filter/PiHoleBlocklist.tar.gz https://codeload.github.com/Perflyst/PiHoleBlocklist/tar.gz/refs/heads/master
+tar -xzOf /tmp/filter/PiHoleBlocklist.tar.gz --wildcards '*/SmartTV-AGH.txt' | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
+tar -xzOf /tmp/filter/PiHoleBlocklist.tar.gz --wildcards '*/android-tracking.txt' | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' | csort -u | sed 's/\t//g' | sed 's/ //g' >> /tmp/filter/AdvertisingLite.hostname
 fetch https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e '/ip6-/d' -e '/255.255.255.255/d' -e '/.localdomain/d' -e '/fe80/d' -e '/local/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' -e 's/\t//g' -e 's/ //g' | csort -u >> /tmp/filter/AdvertisingLite.hostname
 fetch https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_15_DnsFilter/filter.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e '/ip6-/d' -e '/255.255.255.255/d' -e '/.localdomain/d' -e '/fe80/d' -e '/local/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' -e 's/\t//g' -e 's/ //g' | csort -u >> /tmp/filter/AdvertisingLite.hostname
 fetch https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt | sed -e '/#/d' -e '/!/d' -e '/!!/d' -e '/ip6-/d' -e '/255.255.255.255/d' -e '/.localdomain/d' -e '/fe80/d' -e '/local/d' -e 's/\^//g' -e 's/||//g' -e 's/|//g' -e 's/@//g' -e 's/127.0.0.1 localhost//g' -e 's/::1 localhost//g' -e 's/0.0.0.0 //g' -e 's/127.0.0.1 //g' -e '/*/d' -e 's/127.0.0.1//g' -e 's/0.0.0.0//g' -e 's/\t//g' -e 's/ //g' | csort -u >> /tmp/filter/AdvertisingLite.hostname
-fetch https://www.cromite.org/filters/badmojr-1Hosts-master-Pro-adblock.txt | sed -e '/!/d' -e 's/||//g' -e 's/\^//g' -e '/#/d' | csort -u >> /tmp/filter/AdvertisingLite.hostname
-fetch https://raw.githubusercontent.com/deathbybandaid/piholeparser/master/Subscribable-Lists/ParsedBlacklists/Adblock-YouTube-Ads.txt | sed -e '/!/d' -e '/#/d' | csort -u >> /tmp/filter/AdvertisingLite.hostname
+cat /tmp/filter/Adblock-YouTube-Ads.raw | sed -e '/!/d' -e '/#/d' | csort -u >> /tmp/filter/AdvertisingLite.hostname
 fetch https://winhelp2002.mvps.org/hosts.txt | sed -e '/!/d' -e '/#/d' -e '/127.0.0.1/d' | sed -r '/^\s*$/d' | awk '{print $2}' | csort -u >> /tmp/filter/AdvertisingLite.hostname
 fetch https://adaway.org/hosts.txt | sed -e '/!/d' -e '/#/d' | sed -r '/^\s*$/d' | awk '{print $2}' | csort -u >> /tmp/filter/AdvertisingLite.hostname
-fetch https://hostsfile.mine.nu/Hosts | sed -e '/!/d' -e '/#/d' -e '/127.0.0.1     localhost/d' | sed -r '/^\s*$/d' | awk '{print $2}' | csort -u >> /tmp/filter/AdvertisingLite.hostname
 fetch https://raw.githubusercontent.com/Kittyskj/FreeFromMi/refs/heads/main/hosts | sed -e '/!/d' -e '/#/d' -e '/^127.0.0.1/d' -e '/^255.255.255.255/d' -e '/^\:\:1/d' -e '/^fe80\:\:1\%lo0/d' -e '/^ff00::0/d' -e '/^ff02::1/d' -e '/^ff02::2/d' -e '/^ff02::3/d' -e '/0.0.0.0 0.0.0.0/d' | sed -r '/^\s*$/d' | awk '{print $2}' | csort -u >> /tmp/filter/AdvertisingLite.hostname
 echo ""
 
@@ -377,7 +363,8 @@ csort -u /tmp/filter/unbound.hostname | sponge /tmp/filter/unbound.hostname
 
 echo "Загрузка белого листа"
 fetch_to_file /tmp/filter/whitelist.hostname https://raw.githubusercontent.com/anudeepND/whitelist/master/domains/whitelist.txt
-fetch https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/firefox.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/banks.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/android.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/issues.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/mac.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/sensitive.txt https://raw.githubusercontent.com/AdguardTeam/HttpsExclusions/master/exclusions/windows.txt https://raw.githubusercontent.com/privacy-protection-tools/dead-horse/master/anti-ad-white-list.txt | sed -e '/\/\//d' -e '/#/d' -e '/\$/d' -e 's/<\/*[^>]*>//g' | csort -u >> /tmp/filter/whitelist.hostname
+fetch_to_file /tmp/filter/HttpsExclusions.tar.gz https://codeload.github.com/AdguardTeam/HttpsExclusions/tar.gz/refs/heads/master
+{ tar -xzOf /tmp/filter/HttpsExclusions.tar.gz --wildcards '*/exclusions/firefox.txt' '*/exclusions/banks.txt' '*/exclusions/android.txt' '*/exclusions/issues.txt' '*/exclusions/mac.txt' '*/exclusions/sensitive.txt' '*/exclusions/windows.txt'; fetch https://raw.githubusercontent.com/privacy-protection-tools/dead-horse/master/anti-ad-white-list.txt; } | sed -e '/\/\//d' -e '/#/d' -e '/\$/d' -e 's/<\/*[^>]*>//g' | csort -u >> /tmp/filter/whitelist.hostname
 fetch https://raw.githubusercontent.com/Ultimate-Hosts-Blacklist/whitelist/master/domains.list | sed -e '/REG/d' -e '/[0-9].[0-9].[0-9].[0-9]/d' -e 's/ALL .//g' -e '/ALL/d' -e '/RZD/d' -e '/[А-Я]/d' | sed '/[а-я]/d' >> /tmp/filter/whitelist.hostname
 fetch https://raw.githubusercontent.com/EnergizedProtection/unblock/master/basic/formats/dnsmasq.conf | grep -i server= | awk -F / '{print $2}' >> /tmp/filter/whitelist.hostname
 echo ""
@@ -809,14 +796,7 @@ fetch https://raw.githubusercontent.com/eEIi0A5L/adblock_filter/master/youtube_w
 fetch https://raw.githubusercontent.com/kbinani/adblock-youtube-ads/master/signed.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
 fetch https://easylist-downloads.adblockplus.org/ruadlist+easylist.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
 fetch https://raw.githubusercontent.com/DandelionSprout/adfilt/master/AdGuard%20Home%20Compilation%20List/AdGuardHomeCompilationList.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-fetch https://www.cromite.org/filters/badblock_lite.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-fetch https://www.cromite.org/filters/ruadlist.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
 fetch https://raw.githubusercontent.com/uazo/cromite/refs/heads/master/tools/filters/experimental-cromite-filters.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-fetch https://www.cromite.org/filters/abp-filters-anti-cv.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-fetch https://www.cromite.org/filters/badmojr-1Hosts-master-Pro-adblock.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-fetch https://www.cromite.org/filters/global-filters.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-fetch https://www.cromite.org/filters/fanboy-notifications.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
-fetch https://www.cromite.org/filters/easyprivacy.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
 fetch https://www.i-dont-care-about-cookies.eu/abp/ | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
 fetch https://easylist-downloads.adblockplus.org/ruadlist-minified.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
 fetch https://gitlab.com/eyeo/anti-cv/abp-filters-anti-cv/-/raw/master/russian.txt | sed -e '/!/d' -e '/\[Adblock Plus/d' -e 's/ //g' | sed -r '/^\s*$/d' >> ${HOME_GITHUB}/ublock_origin_abp.temp
