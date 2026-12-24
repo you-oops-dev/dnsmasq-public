@@ -11242,7 +11242,6 @@ chatmail.culturanerd.it
 chat.md
 chatmehard.net
 chatname.net
-chat.openai
 chat.openai.home.setia.ru
 chatpic.org
 chatrandom.com
