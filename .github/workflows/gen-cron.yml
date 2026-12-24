@@ -122,6 +122,7 @@ jobs:
 
     - name: Change DNS-Server's using dnsmasq
       run: |
+       grep -qE "(^|[[:space:]])$(hostname)([[:space:]]|$)" /etc/hosts || echo "127.0.1.1 $(hostname)" | sudo tee -a /etc/hosts
        echo "nameserver 127.0.0.1" | sudo tee /etc/resolv.conf.DNSoverride &>/dev/null;
        sudo ln -svf /etc/resolv.conf.DNSoverride /etc/resolv.conf
        echo ""
