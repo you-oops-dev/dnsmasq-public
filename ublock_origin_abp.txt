@@ -1,7 +1,7 @@
 !Title: Users filter you-oops-dev for ubo and abp
-!Last modified: 24 Dec 2026 17:59 UTC
+!Last modified: 24 Dec 2026 18:50 UTC
 !Expires: 1 hours
-!Records: 1927007
+!Records: 1927023
 
 ###-CookieConsentContainer
 ###A9AdsMiddleBoxTop
@@ -215953,6 +215953,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||6lk4y.voluumtrk.com^
 ||6lmcqj7d.xyz^
 ||6ln8.snailskip.org^
+||6lotn37ejt2wr358wq8.cfd^
 ||6lqiunxlqu.data.adobedc.net^
 ||6lqz.mjt.lu^
 ||6lrxi.rdtk.io^
@@ -273815,6 +273816,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||abm.mktoedge.com^
 ||abm.my.salesforce.com^
 ||abm2.listenloop.com^
+||abmafjotb.de^
 ||abmagbychan.com^
 ||abmail.info.amaro.com^
 ||abmail.matomo.cloud^
@@ -375206,6 +375208,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||astrazenecauklimited.tt.omtrdc.net^
 ||astrcn.filter.clickbank.net^
 ||astrea-strategies.com^
+||astreanmontes.cfd^
 ||astrecords.virb.com^
 ||astreetrade.world^
 ||astreuber.clickfunnels.com^
@@ -427253,6 +427256,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||beyouwithmia-lifecoach.clickfunnels.com^
 ||beysis.refersion.com^
 ||beyspvuse.xyz^
+||beysrehonedstumps.cfd^
 ||beytascam.com^
 ||beywide.com^
 ||bez-crizz.investchain.xyz^
@@ -428493,6 +428497,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||bgrtloan.greatnow.com^
 ||bgrvrtd.icu.domain.name^
 ||bgrweb.xyz^
+||bgrymunrmkwjb.online^
 ||bgs.clickfunnels.com^
 ||bgs.hasoffers.com^
 ||bgs.kiev.ua^
@@ -446983,6 +446988,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||bolehdi.click^
 ||boleimg.com^
 ||bolejug.us^
+||bolelianervid.com^
 ||bolemanhomes.leadpages.co^
 ||bolennyclothing.com^
 ||bolenze.com^
@@ -580738,6 +580744,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||cuynezbxgjxwr.online^
 ||cuys.ru^
 ||cuys.ru^$third-party
+||cuyvlwogxvjiu.website^
 ||cuyynol.com^
 ||cuzcopainting.com^
 ||cuzenmatcha.sjv.io^
@@ -759796,6 +759803,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||foreasygame.com^
 ||foreaway.xyz^
 ||forebase-d.openx.net^
+||forebayfaluns.com^
 ||forebowvincula.click^
 ||forebypageant.com^
 ||forecase.xyz^
@@ -928785,6 +928793,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||jvrppsfgbhesf.site^
 ||jvrub.voluumtrk.com^
 ||jvrwil.gabor.de^
+||jvrzpetgsgqvy.space^
 ||jvs.price.ru^
 ||jvsaul.clickfunnels.com^
 ||jvsdubai.com^
@@ -1117666,6 +1117675,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||neicanba.com^
 ||neicvs.com^
 ||neidagrhamme.homes^
+||neifspuggier.com^
 ||neighbor.pxf.io^
 ||neighborhood-network.org^
 ||neighborhood.cc^
@@ -1142785,6 +1142795,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||nmgexd.xyz^
 ||nmgfybjy.com^
 ||nmghiking.com^
+||nmgkauyalxqdg.website^
 ||nmglhny.com^
 ||nmgneqqnnbtac.site^
 ||nmgnxh.cn^
@@ -1160867,6 +1160878,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||nubyhiy2.online^
 ||nucamprv.aimbase.com^
 ||nucankaktop.in^
+||nucaxfzxtsamy.online^
 ||nuccar.com^
 ||nucfood-merchant.nuccar.com^
 ||nucgsx.indestructibleshoes.com^
@@ -1286239,6 +1286251,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||qjec.adj.st^
 ||qjecitmnzo.sotreq.net^
 ||qjeext.xyz^
+||qjefcbzkrtou3bnv.rest^
 ||qjekt0c.xyz^
 ||qjexac.xyz^
 ||qjfjhuwtczhjk.space^
@@ -1286919,6 +1286932,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||qnnpdi5vj69hg.net.daraz.com^
 ||qnock.com^
 ||qnohelwotbhhy.online^
+||qnomlcnezgqes.space^
 ||qnomvm.xyz^
 ||qnopblng.100free.com^
 ||qnoun.rdtk.io^
@@ -1546542,6 +1546556,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||unprovocative-round.000webhostapp.com^
 ||unproxied-app.orangeclickmedia.com^
 ||unpublish-pages.000webhostapp.com^
+||unpuredoolongs.com^
 ||unpursuantjeder.life^
 ||unpycfmo.com^
 ||unpyp.com^
@@ -1583243,6 +1583258,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||vrtpw90554.qa.umb.corp.com^
 ||vrtqjquktn.data.adobedc.net^
 ||vrts.doublepimp.com^
+||vrtsbxkqrgsvn.website^
 ||vrtva23186.dir.svc.tapad.com^
 ||vrtzads.com^
 ||vru-nl.000webhostapp.com^
