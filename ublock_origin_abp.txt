@@ -1,7 +1,7 @@
 !Title: Users filter you-oops-dev for ubo and abp
-!Last modified: 24 Dec 2026 18:50 UTC
+!Last modified: 25 Dec 2026 10:24 UTC
 !Expires: 1 hours
-!Records: 1927023
+!Records: 1927252
 
 ###-CookieConsentContainer
 ###A9AdsMiddleBoxTop
@@ -46495,7 +46495,7 @@ $~third-party,removeparam=/cdom/i,domain=3dnews.kz|3dnews.ru
 1parazit.ru,24stoma.ru,alcogolizm.com,alkogolu.net,alkotraz.ru,big-stirka.ru,bolshoyulov.ru,cardiologiya.com,electric-220.ru,f4iwiki.ru,fastcarp.ru,firstfisher.ru,floradoma.com,kakbik.ru,literaguru.ru,luckyfamilyman.ru,medicina-kirov.ru,medotvet.com,mixednews.ru,moikolodets.ru,moyapechen.ru,mpsdoc.com,mr-build.ru,nosnebolit.ru,oprostatit.ru,samelectric.ru,selok.ru,silaman.ru,sustav.info,udermis.ru,vesdoloi.ru,villaved.ru,vitaminius.ru,wheeclamp.ru,youpk.ru##div[id^="slidebox"]
 1parola.it,1word.ws,bestwordlist.com,listediparole.it,ortograf.ws,wikwik.org###cd
 1password.com##main~.w-full.fixed.bottom-0,#js-cookie-banner-new
-1password.com,70mai.com,99app.com,aberrant.io,aci.dev,actievandedag.nl,adaptlypost.com,adspower.com,adspower.net,aksam.com.tr,androidide.com,animalpolitico.com,anjunadeep.com,aplikuj.pl,app.daily.dev,archestra.ai,archive.ics.uci.edu,auf1.info,auf1.tv,auroracloud.dev,ausbildung-in-der-it.de,autodiiler.ee,avemaria.edu,avislease.sk,back4app.com,ballonvaartcentrumvanmanen.nl,bbcrewind.co.uk,bcfc.com,bellevue-hamburg.de,bestsellers.hu,betterhome.com,betway.com.gh,bigcommerce.com,biggerthanallofus.com,biljardihuolto.fi,blickers.com,blog.appsignal.com,blomus.com,bookiply.com,boords.com,bouncecheck.email,bri.co.id,britishrenewables.com,bsbfashion.com,bulldogjob.com,bulldogjob.pl,business.x.com,canal1.com.co,canaries.co.uk,carzone.co.il,chat.inceptionlabs.ai,chipcitycookies.com,clickz.com,clipfarm.watch,clubmed.co.nz,clubmed.co.uk,clubmed.com.ar,clubmed.com.mx,clubmed.ru,clubmed.se,clubmed.us,codeanlabs.com,codeclimate.com,combokit.net,confi.com.vc,consumer.org.nz,count.co,crosshairhub.com,cryptomaan.eu,curator.io,curiositystream.com,czepeku.com,delio.com.pl,dhakapost.com,discords.com,ditjesendatjes.nl,divvydiary.com,doctorweb.id,drank.nl,drweb-av.de,drweb-av.es,drweb-av.it,drweb-av.pl,drweb.by,drweb.cn,drweb.co.jp,drweb.com,drweb.fr,drweb.kz,drweb.ru,drweb.uz,easyswitch.co.il,elclasificado.com,elo7.com.br,eluniverso.com,elvah.de,emergency.wa.gov.au,emiratespost.ae,epic.com,epochtimes.se,espres.so,euroncap.com,everifin.com,eversafe.id.telus.com,evolutionary-insights.com,faceiqlabs.com,fakings.com,fanzo.com,femometer.com,fetch.ai,financestrategists.com,findaport.com,fireani.me,first-law.com,flakehub.com,fluxaiimagegenerator.com,focus-entmt.com,food52.com,form3.tech,fvd.nl,garbanzo.io,gauss.hr,glasp.co,glideapps.com,goafricaonline.com,goflink.com,greenmatch.co.uk,ground.news,gurusup.com,haproxy.com,hendy.co.uk,hrt.hr,icecat.biz,ideo.com,idprotect.trendmicro.com,inewi.pl,institute.global,institutoaocp.org.br,interdiscount.ch,invezz.com,iotworldtoday.com,ipon.hu,issf-sports.org,jdoodle.com,jimejinak.cz,jobicon.pracuj.pl,jobyaviation.com,kanobu.ru,keeb-finder.com,klipy.com,kode.diy,kyero.com,licenseglobal.com,liverpool.com.mx,lorde.co.nz,lounges.tv,luqee.net,madlifes.com,majorfood.com,makeship.com,mashiach-tech-build.com,matkakeisari.fi,mclarenstore.com,medimagazin.com.tr,mein-apothekenmanager.de,meyka.com,mintegral.com,mitec.net,mod.gov.ua,moises.ai,mybricklog.com,mynrma.com.au,nanobananas.ai,nationalprivacytest.org,nbg.gov.ge,nedicom.ru,newschecker.in,nigged.com,nis2vision.eu,nitronationworldtour.com,npistanbul.com,ntv.com.tr,numerologist.com,oberlo.com,oko.press,oldspitalfieldsmarket.com,onsk.no,opening-hours.today,parqet.com,payplus.co.il,penger.no,peoplematters.in,pepeporn.com,peppagame.com,perille.fi,pimax.com,podsqueeze.com,pornermates.com,postgrespro.ru,precysil.com,prettylittlething.com,pricempire.com,prime-bulk.com,procrosshairs.com,productpine.com,prographers.com,propello.bike,propelmusic.co.nz,publicsquare.com,puma.com,pump.fun,qogita.com,qr.nspk.ru,quartoideal.com,qwertee.com,qwickbirr.com,ranzijn.nl,raport.pse.pl,redcross.ee,regiojet.at,regiojet.com,regiojet.de,regiojet.hu,regiojet.pl,regiojet.sk,regiojet.ua,regiojethotels.at,regiojethotels.com,remarkable.com,runmercury.com,runtimewire.com,secalerts.co,selfstock.com,shakuro.com,shopflavcity.com,sistic.com.sg,sitecore.com,skinsrestorer.net,skrtica.hr,skyfi.com,skynet.ru,sleep.me,slimsaas.com,smarticket.co.il,smartthingsfind.samsung.com,snoop.app,soniox.com,splav.ru,spletnik.ru,spotlighttheatres.com,ssrchat.com,standwithcrypto.org,startuphub.ai,stopkillingtheinternet.com,store.ligonier.org,store.playsum.live,streamawards.de,streamusk.com,stylesandpartners.com,suchef.co.il,summitward.com,surnamedb.com,symphony.is,synapse.patsnap.com,tekninen.fi,telescoped.com,teltonika-gps.com,teltonika-networks.com,tempgbox.net,temporal.io,thehappytoolbox.com,thewinner.co.il,threatlandscape.io,tierschutzverein-muenchen.de,tina.io,tinybird.co,trixit.cz,truthsocial.com,tweetyai.com,twitchcon.com,uc.pt,unikriviera.com.br,unox.com,vantilburgonline.nl,vaultcinemas.co.uk,vegetology.com,veryfront.com,voyageai.com,wcareviews.com,wizzair.com,wyylde.com,xrpscan.com,yakutia.info,yunexpress.com,zehut.org.il,zubi.swiss##.bottom-0.fixed
+1password.com,70mai.com,99app.com,aberrant.io,aci.dev,actievandedag.nl,adaptlypost.com,adspower.com,adspower.net,aksam.com.tr,androidide.com,animalpolitico.com,anjunadeep.com,aplikuj.pl,app.daily.dev,archestra.ai,archive.ics.uci.edu,auf1.info,auf1.tv,auroracloud.dev,ausbildung-in-der-it.de,autodiiler.ee,avemaria.edu,avislease.sk,back4app.com,ballonvaartcentrumvanmanen.nl,bbcrewind.co.uk,bcfc.com,bellevue-hamburg.de,bestsellers.hu,betterhome.com,betway.com.gh,bigcommerce.com,biggerthanallofus.com,biljardihuolto.fi,blickers.com,blog.appsignal.com,blomus.com,bookiply.com,boords.com,bouncecheck.email,bri.co.id,britishrenewables.com,bsbfashion.com,bulldogjob.com,bulldogjob.pl,business.x.com,canal1.com.co,canaries.co.uk,carzone.co.il,chat.inceptionlabs.ai,chipcitycookies.com,clickz.com,clipfarm.watch,clubmed.co.nz,clubmed.co.uk,clubmed.com.ar,clubmed.com.mx,clubmed.ru,clubmed.se,clubmed.us,codeanlabs.com,codeclimate.com,combokit.net,confi.com.vc,consumer.org.nz,count.co,crosshairhub.com,cryptomaan.eu,curator.io,curiositystream.com,czepeku.com,delio.com.pl,dhakapost.com,discords.com,ditjesendatjes.nl,divvydiary.com,doctorweb.id,drank.nl,drweb-av.de,drweb-av.es,drweb-av.it,drweb-av.pl,drweb.by,drweb.cn,drweb.co.jp,drweb.com,drweb.fr,drweb.kz,drweb.ru,drweb.uz,easyswitch.co.il,elclasificado.com,elo7.com.br,eluniverso.com,elvah.de,emergency.wa.gov.au,emiratespost.ae,epic.com,epochtimes.se,espres.so,euroncap.com,everifin.com,eversafe.id.telus.com,evolutionary-insights.com,faceiqlabs.com,fakings.com,fanzo.com,femometer.com,fetch.ai,financestrategists.com,findaport.com,fireani.me,first-law.com,flakehub.com,fluxaiimagegenerator.com,focus-entmt.com,food52.com,form3.tech,fvd.nl,garbanzo.io,gauss.hr,glasp.co,glideapps.com,goafricaonline.com,goflink.com,greenmatch.co.uk,ground.news,gurusup.com,haproxy.com,hendy.co.uk,hrt.hr,icecat.biz,ideo.com,idprotect.trendmicro.com,inewi.pl,institute.global,institutoaocp.org.br,interdiscount.ch,invezz.com,iotworldtoday.com,ipon.hu,issf-sports.org,jdoodle.com,jimejinak.cz,jobicon.pracuj.pl,jobyaviation.com,kanobu.ru,keeb-finder.com,klipy.com,kode.diy,kyero.com,licenseglobal.com,liverpool.com.mx,lorde.co.nz,lounges.tv,luqee.net,madlifes.com,majorfood.com,makeship.com,mashiach-tech-build.com,matkakeisari.fi,mclarenstore.com,medimagazin.com.tr,mein-apothekenmanager.de,meyka.com,mintegral.com,mitec.net,mod.gov.ua,moises.ai,mybricklog.com,mynrma.com.au,nanobananas.ai,nationalprivacytest.org,nbg.gov.ge,nedicom.ru,newschecker.in,nigged.com,nis2vision.eu,nitronationworldtour.com,npistanbul.com,ntv.com.tr,numerologist.com,oberlo.com,oko.press,oldspitalfieldsmarket.com,onsk.no,opening-hours.today,parqet.com,payplus.co.il,penger.no,peoplematters.in,pepeporn.com,peppagame.com,perille.fi,pimax.com,podsqueeze.com,pornermates.com,postgrespro.ru,precysil.com,prettylittlething.com,pricempire.com,prime-bulk.com,procrosshairs.com,productpine.com,prographers.com,propello.bike,propelmusic.co.nz,publicsquare.com,puma.com,pump.fun,qogita.com,qr.nspk.ru,quartoideal.com,qwertee.com,qwickbirr.com,ranzijn.nl,raport.pse.pl,redcross.ee,regiojet.at,regiojet.com,regiojet.de,regiojet.hu,regiojet.pl,regiojet.sk,regiojet.ua,regiojethotels.at,regiojethotels.com,remarkable.com,runmercury.com,runtimewire.com,secalerts.co,selfstock.com,shakuro.com,shopflavcity.com,sistic.com.sg,sitecore.com,skinsrestorer.net,skrtica.hr,skyfi.com,skynet.ru,sleep.me,slimsaas.com,smarticket.co.il,smartthingsfind.samsung.com,snoop.app,soniox.com,splav.ru,spletnik.ru,spotlighttheatres.com,ssrchat.com,standwithcrypto.org,startuphub.ai,stopkillingtheinternet.com,store.ligonier.org,store.playsum.live,streamawards.de,streamusk.com,stylesandpartners.com,suchef.co.il,summitward.com,surnamedb.com,symphony.is,synapse.patsnap.com,tekninen.fi,telescoped.com,teltonika-gps.com,teltonika-networks.com,tempgbox.net,temporal.io,thehappytoolbox.com,thewinner.co.il,threatlandscape.io,tierschutzverein-muenchen.de,tina.io,tinybird.co,trixit.cz,truthsocial.com,tweetyai.com,twitchcon.com,uc.pt,unikriviera.com.br,unox.com,upsampler.com,vantilburgonline.nl,vaultcinemas.co.uk,vegetology.com,veryfront.com,voyageai.com,wcareviews.com,wizzair.com,wyylde.com,xrpscan.com,yakutia.info,yunexpress.com,zehut.org.il,zubi.swiss##.bottom-0.fixed
 1password.com,fontcheckerpro.com,quantpedia.com,shirtspace.com##[aria-label="CookieConsent"]
 1plus1.ua##.google-intext
 1plus1.ua##.idealMediaContainer
@@ -52040,8 +52040,8 @@ adp.com$removeparam=rb
 adquick.com,buyout.pro,news.com.au,zlinked.com#@#.advertiser
 adrenaline.pl###tws_i_100000,#topLayerBackDrop
 adrenalinecyber.ru,gamefuelmasters.ru##.H5Cmzb7vlc1Q28uw4l-Bv
-adresowo.pl,app.fanfix.io,becleverwithyourcash.com,betplay.com.co,cactusclubcafe.com,careline.co.uk,click2pharmacy.co.uk,cohere.com,controlup.com,delfi.ee,edhardyoriginals.com,etfstream.com,extra.ie,johnryanbydesign.co.uk,kadencewp.com,kingtaps.com,moingiorno.com,newfoodmagazine.com,oiq.qc.ca,parisbaguette.com,publitas.com,puzzmo.com,qcs.co.uk,rendeljkinait.hu,sakha-sire.ru,scuffers.com,sidequestvr.com,soundshine.co.il,staples.ca,techcentral.ie,thehawksmoor.com,vertaa.fi,yakutia-daily.ru##.cky-consent-container
-adresowo.pl,becleverwithyourcash.com,betplay.com.co,bluebird.hu,bluebirdinternational.com,cactusclubcafe.com,careline.co.uk,click2pharmacy.co.uk,cohere.com,controlup.com,delfi.ee,etfstream.com,extra.ie,johnryanbydesign.co.uk,kadencewp.com,kingtaps.com,newfoodmagazine.com,oiq.qc.ca,parisbaguette.com,publitas.com,puzzmo.com,qcs.co.uk,rendeljkinait.hu,scuffers.com,staples.ca,thehawksmoor.com,vertaa.fi##.cky-overlay
+adresowo.pl,app.fanfix.io,appliednutrition.uk,becleverwithyourcash.com,betplay.com.co,cactusclubcafe.com,careline.co.uk,click2pharmacy.co.uk,cohere.com,controlup.com,delfi.ee,edhardyoriginals.com,etfstream.com,extra.ie,johnryanbydesign.co.uk,kadencewp.com,kingtaps.com,moingiorno.com,newfoodmagazine.com,oiq.qc.ca,parisbaguette.com,publitas.com,puzzmo.com,qcs.co.uk,rendeljkinait.hu,sakha-sire.ru,scuffers.com,sidequestvr.com,soundshine.co.il,staples.ca,techcentral.ie,thehawksmoor.com,vertaa.fi,yakutia-daily.ru##.cky-consent-container
+adresowo.pl,appliednutrition.uk,becleverwithyourcash.com,betplay.com.co,bluebird.hu,bluebirdinternational.com,cactusclubcafe.com,careline.co.uk,click2pharmacy.co.uk,cohere.com,controlup.com,delfi.ee,etfstream.com,extra.ie,johnryanbydesign.co.uk,kadencewp.com,kingtaps.com,newfoodmagazine.com,oiq.qc.ca,parisbaguette.com,publitas.com,puzzmo.com,qcs.co.uk,rendeljkinait.hu,scuffers.com,staples.ca,thehawksmoor.com,vertaa.fi##.cky-overlay
 adressa.no$removeparam=/^rs[0-9]/i
 adressa.no,alicecooper.com,altaposten.no,deptagency.com,driva.no,econt.com,fanpage.it,fjuken.no,folkebladet.no,l-a.no,lp.no,peoplefone.lt,smp.no,soshace.com##.gdpr-modal
 adressa.no,ezviz.com,hikvision.com,ria.com##.gdpr-wrapper
@@ -53873,7 +53873,7 @@ anwap.film#?#div:-abp-has(>a[href]:not([href^="/films/"]):not([href^="/serials/"
 anwb.nl###TRCO-application
 any.run###cookies
 anybus.com##.cookie
-anyclip.com,ignitedfitness.com##.cky-consent-bar
+anyclip.com,appliednutrition.uk,ignitedfitness.com##.cky-consent-bar
 anycubic.com##.cookie-drawer
 anydesk.com###any-cookieBar
 anyfin.com##div[class*="CookieDisclaimer"]
@@ -54083,7 +54083,7 @@ appleinsider.ru##[class*="home-credit"]
 appleinsider.ru#?#.entry-content>p:-abp-has(>code>[href="https://t.me/sunduk_aliexpress"])
 appleinsider.ru#?#p>.large-text:-abp-has(>[href*="//dzen.ru/"])
 appleworld.today###block-26
-appleworld.today,arcadeheroes.com,athleticsillustrated.com,betakit.com,businessaccountingbasics.co.uk,circuitbasics.com,closerweekly.com,coincodecap.com,cozyberries.com,dbknews.com,deshdoaba.com,developer-tech.com,electricbikereport.com,foreverconscious.com,friendsjournal.org,glitched.online,globalgovernancenews.com,intouchweekly.com,jharkhandmirror.net,kashmirreader.com,kkfm.com,levittownnow.com,lifeandstylemag.com,manhuatop.org,marqueesportsnetwork.com,mensjournal.com,nikonrumors.com,ognsc.com,palipost.com,patriotfetch.com,pctechmag.com,postwrestling.com,potatonewstoday.com,prajwaldesai.com,pstribune.com,raspians.com,robinhoodnews.com,rok.guide,rsbnetwork.com,salesforcegeek.in,showbiz411.com,spokesman-recorder.com,sportsspectrum.com,stacyknows.com,supertotobet90.com,teksyndicate.com,thecatholictravelguide.com,thedefensepost.com,theoverclocker.com,theyucatantimes.com,tronweekly.com,ubuntu101.co.za,wakingtimes.com,washingtonmonthly.com,webscrypto.com,wgow.com,wgowam.com,wlevradio.com##.widget_media_image
+appleworld.today,arcadeheroes.com,athleticsillustrated.com,betakit.com,businessaccountingbasics.co.uk,circuitbasics.com,closerweekly.com,coincodecap.com,cozyberries.com,dbknews.com,deshdoaba.com,developer-tech.com,electricbikereport.com,foreverconscious.com,friendsjournal.org,glitched.online,globalgovernancenews.com,greekreporter.com,intouchweekly.com,jharkhandmirror.net,kashmirreader.com,kkfm.com,levittownnow.com,lifeandstylemag.com,manhuatop.org,marqueesportsnetwork.com,mensjournal.com,nikonrumors.com,ognsc.com,palipost.com,patriotfetch.com,pctechmag.com,postwrestling.com,potatonewstoday.com,prajwaldesai.com,pstribune.com,raspians.com,robinhoodnews.com,rok.guide,rsbnetwork.com,salesforcegeek.in,showbiz411.com,spokesman-recorder.com,sportsspectrum.com,stacyknows.com,supertotobet90.com,teksyndicate.com,thecatholictravelguide.com,thedefensepost.com,theoverclocker.com,theyucatantimes.com,tronweekly.com,ubuntu101.co.za,wakingtimes.com,washingtonmonthly.com,webscrypto.com,wgow.com,wgowam.com,wlevradio.com##.widget_media_image
 appmo.org#?#.item:-abp-has(>script)
 appmo.org#?#.item:-abp-has([src*="/images/pek.png"])
 appnexus.com$removeparam
@@ -54108,8 +54108,8 @@ apps.jeurissen.co##.cja-landing__content>.cja-sqrimage
 apps.npr.org##.has-sponsorship
 apps112.com###s112_accept_cookies
 appsample.com##div[class^="MapLayout_Bottom"]
-appstorrent.ru##.info-slot
-appstorrent.ru##.note-shell-row
+appstorrent.ru##.info-sheet-row
+appstorrent.ru##article>.right>div>a[target="_blank"]
 appstudio.org##.nobo+.box-categories
 appstudio.org##div[style^="width:100%;height:90px;"]
 apptrigger.com,fansided.com,lastnighton.com,mlsmultiplex.com,netflixlife.com,playingfor90.com,winteriscoming.net##.mosaic-banner
@@ -56629,6 +56629,8 @@ blockchain.com##a[href^="https://snapmarkets.com/?utm_"]
 blockchain.info##.bci-ad~p
 blockchainsecurity.services##.infobar
 blockchair.com#?#.fs-sm.flow:has-text(Sponsored)
+blockchair.com#?#.justify-items-start.flex-col:has-text(Sponsored)
+blockchair.com#?#.mt-md.flow-gap-xs:has-text(Sponsored)
 blocket.se##.SchibstedBanner__Wrapper-sc-ell7hi-0
 blocksandfiles.com,milanac.ru#@#div[class*="td-a-rec-id-"]
 blocksite.co##.elementor-popup-modal
@@ -57526,9 +57528,6 @@ buhonline.ru##[class^=sideBanner]
 buildcores.com##li.group\/menu-item:has(a[href="/sponsored"])
 builderius.io##.builderiusCookieNotice
 builds.gg##.consent,#consent
-builtbybit.com##.resourceSidebar-belowContent>div>.block:has(.block-containera[href="https://tebex.io/"])
-builtbybit.com##[style="margin-top:20px;display:flex;justify-content:center;"]
-builtbybit.com##center[style="margin-top:20px"]
 buket.hr##.kukip
 bukety-iz-konfet.ru##.entry-content>div[style^="float"]
 buki.org.pl##.styles_show__3i6kx
@@ -59503,8 +59502,7 @@ coffeegeek.com##img[width="200"][height="250"]
 coffeegeek.com##img[width="200"][height="90"]
 coffeegeek.com##td[align="center"][width="100%"][valign="middle"]
 coffeemania.ru##.styles__NotificationContainer-sc-1ivwl44-0
-coffeeordie.com##.BannerPromo-desktop
-coffeeordie.com##div.HtmlModule>[href]
+coffeeordie.com##.builder-block>picture
 cofp.ru##.admitad-checker-popup
 cofp.ru##.custom-reklama
 cofp.ru#?#.right_coll>.moduletable:-abp-has(>h3:-abp-contains(Рекламныессылки))
@@ -62816,7 +62814,6 @@ duster-clubs.ru##[align="CENTER"]>a[href][target="_blank"]>img
 duster-clubs.ru##div[id^="edit"]>div[style="padding:6px0px0px0px"]
 dusterclubs.ru#?#table[id^="post"]:-abp-has(>tbody>tr>.thead:-abp-contains(Этоможетбытьинтересно))
 dustin.dk,dustinhome.dk##.c-overlay
-dustinabbott.net##center>a>img
 dutchbirding.nl###cookies
 dutchcarparts.nl##.cookie
 dutchnews.nl##.small-add-block
@@ -63114,8 +63111,6 @@ easyoffices.com##div[class*="CookiesBar_"]
 easypark.fr##.header>[style*="visible"]
 easyparkingbologna.it###bnrcks
 easyparkitalia.it##.rah-static
-easypet.com##.kadence-conversion-inner
-easypet.com##div.kt-inside-inner-col>div.wp-block-kadence-rowlayout
 easypronunciation.com###please_share
 easyschrank.ch##.visio-analytics-cookie-notice
 eatability.com.au###navOffers300
@@ -63848,7 +63843,7 @@ english-films.com##div.saladBlock:has-text(Вопросыпоработесай�
 english.mathrubhumi.com##.bg-adBackground
 english.mathrubhumi.com#?#.psd\:px-0.px-\[10px\]:has-text(Toadvertisehere)
 english.nv.ua##.nts-video-wrapper
-english.nv.ua,kyivindependent.com##.nts-ad
+english.nv.ua,kyivindependent.com,mezha.ua##.nts-ad
 englishgratis.com###privacy_box_container
 englishsub.ru##a[href*="puzzle-movies.com"]
 englishsub.ru,lenglish.ru##.adsense_blok
@@ -64803,7 +64798,7 @@ faperme.it##.alert,#alert
 fapeza.com##.azz_div
 fapeza.com##.navbar-item-sky
 fapfolder.club##.global-promo-banner
-fapfolder.club##a[href^="https://adsbrothermonnk.lat/"]
+fapfolder.club##a[href^="https://adsbrothermonnk"]
 fapfolder.club##a[href^="https://undress.cc/"]
 fapfolder.club##a[href^="https://www.kc4xmp9o.com/"]
 faphouse.com$removeparam=UserId
@@ -65766,6 +65761,7 @@ fnx.co.il,sprintersports.com,xxlnutrition.com##.bottom-0.left-0
 focus-arztsuche.de##.tracking-box
 focus-entmt.com###app>nav+div
 focus-home.com###app>nav+div
+focus-news.net#@##ads-container
 focus.ua##.o-adds
 focus.ua##.u-m-h-250
 focus.ua,nv86.ru,sovets.net,tvtver.ru##[data-banner]
@@ -66538,6 +66534,7 @@ freethesaurus.com###qk5
 freetorrent.tk###alert_system_notice
 freetp.org,freetp.ru##img[src*="/download-yb."]
 freetrackplans.com##.topbarBox
+freetv.studio##.items-center.flex-col:has(>div>[rel~="sponsored"])
 freeuseporn.com###floating-iframe-container
 freeuseporn.com##.featured-links-bar
 freeuseporn.com##.hhzt
@@ -68415,7 +68412,6 @@ greek-weather.org##.notice-top
 greekcitytimes.com##.greek-2after-post
 greekcitytimes.com##.greek-2content
 greekreporter.com##.tdi_18
-greekreporter.com##center>p>[href]
 green-circle.co##body>[style*="fixed"]
 green-way.com.ua#@#.adWrapper
 green.hr##.elementor-popup-modal
@@ -73880,6 +73876,7 @@ lenovo.com$removeparam=rrid
 lenovo.com$removeparam=run_key
 lenstip.com##.w3-modal
 lenta.com##lu-cookie-agree
+lenta.news,lenta.ru##._branded
 lenta.news,lenta.ru##.advertisable-plate__erid
 lenta.news,lenta.ru##.banner+div[class][id]
 lenta.news,lenta.ru##.custom-banner
@@ -73905,6 +73902,7 @@ lenta.news,lenta.ru##[class*="fonbet"]
 lenta.news,lenta.ru##a.card-mini[href^="https://lenta.ru/extlink/"]
 lenta.news,lenta.ru##a[href*="?erid="]
 lenta.news,lenta.ru##div[class*="goodnews"][class*=""]
+lenta.news,lenta.ru##div[class*="magnit-widget"]
 lenta.news,lenta.ru#?#._longgrid:-abp-has(>[class*="info"]>[class*="_ad-title"])
 lenta.news,lenta.ru#?#.layout__content>.js-topic:-abp-has(.topic-header__erid)
 lenta.ru##.apyc__vrxzvm>[href="https://gvqsywk.rambler.ru/6ATBFTSHjXu4B2"]
@@ -81661,6 +81659,7 @@ pasty.info##img[aria-label="EbaypartnernetworkaffiliateLink"]
 pasy.media##[data-remodal-id]
 patchstack.com##.wrapper-wrapper
 patchstorage.com##body>div[style*="fixed"]
+patchtv.com##.patchtv-preroll
 patee.ru###informer2
 patee.ru###top>.sepA
 patee.ru###top>div[style*="height:200px"]
@@ -83300,8 +83299,8 @@ porvenir.com.co###cookie-modal
 pos.gosuslugi.ru##.js_cookie_block.cookie
 posao.ba###posaoba-footer+div+div
 poscielrodzinie.pl###cookie
-posemaniacs.com##.h-\[250px\]
 posemaniacs.com##.tabletL\:w-\[728px\]
+posemaniacs.com,pros.lol##.h-\[250px\]
 poshmark.*##div[class^="col-"]:has(>[data-et-prop-promoted_listing_tracking_info])
 posilkiwchorobie.pl###blur
 positronx.io###cookie
@@ -83552,7 +83551,6 @@ pricegrabber.com###cat_advertlinks
 pricegrabber.com###pgad_Bottom3
 pricegrabber.com###pgad_Top
 pricegrabber.com##.topBanner
-pricehistoryapp.com##center[class^="min-h-"]
 priceline.com##[class*="ListingCardWrapper"]:has([class*="PromoText"])
 priceline.com##div[data-testid="HTL_NEW_LISTING_CARD_RESP"]:has(a[aria-label*="Promoted"])
 priceline.com##div[id^="listing-"]:has(span[class*="Promoted"])
@@ -92796,6 +92794,7 @@ troha-dil.hr###kvnotice
 trombocyter.se###consent-wrap
 trondelagkraft.no#?#.article__ingress>p:has-text(Medappenvår)
 trondelagkraft.no#?#.editorButton.button__action:has-text(Lastnedvårfordelsapp)
+tronscan.org##._5orwpa_cookiesTip
 trontv.com##.jw-popups
 trontv.com##.jw-popups-backdrop
 trontv.com##.jw-popups-container
@@ -93261,6 +93260,7 @@ tvtver.ru##a[href^="https://kdservis.ru/"]
 tvvse.my1.ru###cont-i>span[style*="color:red"]
 tvvse.my1.ru###mdl_adb
 tvvse.my1.ru#?##sidebar>.sidebox:-abp-has(>.sidetitle>span:-abp-contains(/^интересное/i))
+tvzavr.ru##.ablock-container
 tvzoneuk.com##.R38Z80
 tvzoneuk.com##[data-hook="HtmlComponent"]
 tw-calc.net##.cookie
@@ -95572,7 +95572,6 @@ weather.us##[class^="dkpw"]
 weather2umbrella.com###w2u_cookie_notice
 weather7.ru##a[href^="http://nibis.ru/"]
 weatherbug.com##.bottomSectionDisplay__Container-sc-1kxm9hm-0
-weatherbug.com##display-ad-widget
 weatherbug.com##notification-footer
 weathercn.com$removeparam=id
 weathercn.com$removeparam=p_source
@@ -96040,7 +96039,7 @@ wildberries.ru##[data-testid="AcceptCookies"]
 wildberries.ru$removeparam=size
 wildberries.ru$removeparam=targetUrl
 wildberries.ru,wildberries.*##.bnr
-wildberries.ru,wildberries.*##div[class*="-bnrs"]
+wildberries.ru,wildberries.*##div[class*="-bnr"]
 wildo.ru###shadow_vk
 wildo.ru###vk_wiget_popup
 wildwoodrestaurants.co.uk##.cookiely
@@ -96139,7 +96138,6 @@ wineinvestmentfund.com###Contentplaceholder1_TAEB3815A051_Col00
 winemag.com###wmg-cookie-consent
 winflector.com##body>div:not([id]):not([class])
 winfuture.mobi###message_id
-wings.io##div>[href="https://mechazilla.io"]
 wings.io#?#.form-groupcenter:has-text(Advertisement)
 winitpro.ru###banner_registrator
 winitpro.ru##.targetHolder
@@ -96408,6 +96406,8 @@ wotsite.net#?#.article-right>div:-abp-contains(Реклама)
 wotsite.net#?#.container-matp:-abp-contains(Реклама)
 wotspeak.org##.asn
 wotspeak.org##.blockmainkv
+wowcalc.net##.ad-slot:not([data-ad-position$="-sidebar"])
+wowcalc.net#@#.ad-slot
 wowcher.co.uk##.two-by-two-deal:has(a[href*="src=sponsored_search_"])
 wowgaid.ru##a[href="http://nsb-money.ru"]
 wowhead.com##.block-bgimg
@@ -140926,6 +140926,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||1kite-dev.aweber.com^
 ||1kj7a.rdtk.io^
 ||1kjdk3y.edvfwlacluo.com^
+||1kjw7f3nrq36or3ml5ztihz8l9t86.rest^
 ||1kkatrw.yyjvimo.com^
 ||1klikdonlod.blogspot.com^
 ||1klink.ru^$third-party
@@ -159614,6 +159615,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||2p1kreiqg.de^
 ||2p3vy.ads.tremorhub.com^
 ||2p4ef2flne3xgrnac.hop.clickbank.net^
+||2p5nv4lhv9zo17xrr3io.cfd^
 ||2p63il4ecrnpt8k9vwmrcjuewg.cfd^
 ||2p78btrdjcymzzrpbpnq.hostmaster.c.ato.mx^
 ||2p7fmrrfi5.data.adobedc.net^
@@ -215685,6 +215687,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||6f8.snowbirdfit.com^
 ||6f80-9f9d-e2a7-67cb.reporo.net^
 ||6f836cfdc72.chefs-kitchen.co.uk^
+||6f88b0fec7.com^
 ||6f975a85.hullapp.io^
 ||6f9g4cun3rqmvgojcg09njtl0kbncc3g-data.customer.pendo.io^
 ||6f9ijuvegiwnhx6o7l1bwev2n7jo.rest^
@@ -253514,6 +253517,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||9tj2mt.moe.video^
 ||9tk1.mjt.lu^
 ||9tk2.adj.st^
+||9tn1u2hrqh282b52e.cfd^
 ||9to5freedom.biz^
 ||9to5googleprod.disqus.com^
 ||9to5liberation.com^
@@ -272201,6 +272205,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||abasesets.com^
 ||abasesheres.cfd^
 ||abasetstuat.marrs3hqsit.tt.omtrdc.net^
+||abashesbetter.rest^
 ||abashfireworks.com^
 ||abashie11.ddns.net^
 ||abashiri-med.com^
@@ -310897,6 +310902,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||adtarget.me^$third-party
 ||adtarget.tech^
 ||adtargeting.firstpromoter.com^
+||adtasukaru.com^$third-party
 ||adtaxinetworks.com^
 ||adtbgt.tt.omtrdc.net^
 ||adtbgt2you.tt.tt.tt.omtrdc.net^
@@ -314479,6 +314485,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||aegides.com^
 ||aegidian.org^
 ||aegipanginsengbrevets.cyou^
+||aegiqdrbiaida.space^
 ||aegis-abroad.alicdn.com^
 ||aegis.alicdn.com^
 ||aegis.anyhome.co.kr^
@@ -318324,6 +318331,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||afvcmanmewu.in^
 ||afvcrykaqo.in^
 ||afvf.ca^
+||afvjhautdzapm.website^
 ||afvnzlgxo.com^
 ||afvsgxgdfvvyheruhgujeipkkgbjnfhbcfvagtevdgsvc.000webhostapp.com^
 ||afw-backend.rsrc.flurry.com^
@@ -330572,6 +330580,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||allanqa.sta.midasplayer.com^
 ||allanrblain.clickfunnels.com^
 ||allansmenshairdressing.com^
+||allanswiwet.click^
 ||allantoises.com^
 ||allanurizar.clickfunnels.com^
 ||allaone.com^
@@ -330639,6 +330648,8 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||allbirds.pxf.io^
 ||allbiznews.com^
 ||allblm.us^
+||allblock.app^
+||allblock.app^$document
 ||allblog24.ru^
 ||allblog24.ru^$popup
 ||allbloggingtips.com^
@@ -332340,6 +332351,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||allusionfussintervention.com^
 ||allusionorganic.com^
 ||allusiontreatmentoven.com^
+||alluutqafahky.space^
 ||alluvio.castesuptrain.com^
 ||alluviocoiffe.cfd^
 ||alluviumlogyrev.pics^
@@ -338001,6 +338013,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ammns375.7m.pl^
 ||ammo.ucoz.ru^
 ||ammob.co.id^
+||ammofolly.cyou^
 ||ammoland-delivery.aquaplatform.com^
 ||ammoments.com^
 ||ammona.jp^
@@ -380323,6 +380336,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ationsz.com^
 ||atioourastrat.site^
 ||atiotextservergov.pro^
+||atipmotet.com^
 ||atiprod.112.2o7.net^
 ||atipso.iconnode.com^
 ||atipug.xyz^
@@ -400837,6 +400851,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||aywfsjpglvhzdk.com^
 ||aywgucxmh.com^
 ||aywpuuwuotpyr.website^
+||aywvusrcggpbc.online^
 ||aywwuqcewtieo.online^
 ||aywzpgaejburp.site^
 ||ayx.axzai.com^
@@ -427801,6 +427816,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||bffmetercom.cleverpush.com^
 ||bffmrk.xyz^
 ||bffoytonrusbx.website^
+||bffutbeoelfve.site^
 ||bffv401.ugwefja.store^
 ||bffxulqslmiux.space^
 ||bffyiqmkxntuq.website^
@@ -437560,6 +437576,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||blessthedistrict.com^
 ||blessthismessplease.clickfunnels.com^
 ||blessuslord.us^
+||blestgestaeclicky.cyou^
 ||blestki.ucoz.ru^
 ||blestonly.online^
 ||blet-ers.launchcover.com^
@@ -450263,6 +450280,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||botsdownload.com^
 ||botsecureserver.xyz^
 ||botsecuringserver.xyz^
+||botsfdowtblex.site^
 ||botsforbusiness.clickfunnels.com^
 ||botsforgrowth.com^
 ||botshoptcl.com^
@@ -451998,6 +452016,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||bqimhnhltoili.com^
 ||bqiyxdyovvozy.site^
 ||bqj.xyz^
+||bqjngtezslave.space^
 ||bqjonline.com^
 ||bqjqripb.xyz^
 ||bqjukucxjhtvm.website^
@@ -459234,6 +459253,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||bsnd-us.hybrid.ai^
 ||bsnd.hybrid.ai^
 ||bsnd182.hybrid.ai^
+||bsnddbvtacupt.website^
 ||bsndk8.alphonso.tv^
 ||bsngbnoaqvgns.space^
 ||bsnlhousing.com^
@@ -462859,6 +462879,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||bulkeach.com^
 ||bulkehhand.live^
 ||bulkfilechanger.apponic.com^
+||bulkierbhowani.com^
 ||bulkierblooey.digital^
 ||bulkingacrogen.cyou^
 ||bulkjobz.pushengage.com^
@@ -484561,6 +484582,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||cavecurtain.com^
 ||cavecurtain.com^$third-party
 ||caveestate.com^
+||caveheath.pro^
 ||caveira.xyz^
 ||caveki.com^
 ||caveletganoine.qpon^
@@ -492846,6 +492868,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||celeniaholdings.com^
 ||celeniamobile.com^
 ||celenk.com.tr^
+||celeonan.cyou^
 ||celept.com^
 ||celer.site^
 ||celer.work^
@@ -496789,6 +496812,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||cgordonmoose110.clickfunnels.com^
 ||cgota.filter.clickbank.net^
 ||cgotltd.com^
+||cgoudusexyecn.online^
 ||cgovfuvlzifqq.site^
 ||cgovj.voluumtrk.com^
 ||cgovtt.info^
@@ -502481,6 +502505,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||chiflix.tech^
 ||chifree.com^
 ||chifwash.net.daraz.com^
+||chiggatomkin.cyou^
 ||chigger.mschosting.com^
 ||chiggy.tv^
 ||chightower7679.clickfunnels.com^
@@ -519922,6 +519947,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||cncdr01.adnxs.com^
 ||cncelw.xyz^
 ||cncepe.com^
+||cncfrvamgekxm.space^
 ||cnchampion.clickfunnels.com^
 ||cnchong.com^
 ||cncic.org^
@@ -523471,6 +523497,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||colandffing.savetubevideo.com^
 ||colanding.savetubevideo.com^
 ||colanx.com^
+||colapuchera.com^
 ||colarak.com^
 ||colart-splash--fhcm2.vf.force.com^
 ||colart-splash.file.force.com^
@@ -543664,6 +543691,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||contakt.pushengage.com^
 ||contalents.com^
 ||contalyze.com^
+||contamhyp.click^
 ||contaminatedbycln.top^
 ||contaminating-lapse.000webhostapp.com^
 ||contamvidduystorm.cfd^
@@ -547225,6 +547253,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||copoqyoxyi.live^
 ||coporatemails.com^
 ||coport.secure.pop3.ah1-pak.ppt.dpanda.in^
+||coppedairshed.cyou^
 ||coppedfirm.com^
 ||coppedgauily.com^
 ||coppel-app.quantummetric.com^
@@ -547931,6 +547960,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||corkcicle.pxf.io^
 ||corkcrm.leadpages.co^
 ||corkdeclarationfourteenth.com^
+||corkdesert.com^
 ||corked-barrels.000webhostapp.com^
 ||corked22.clickfunnels.com^
 ||corkery.biz^$third-party
@@ -549531,6 +549561,8 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||cosmosmall.co.kr^
 ||cosmosmountain.com^
 ||cosmosphere.lpages.co^
+||cosmosstorm.mobi^
+||cosmosstorm.pro^
 ||cosmosvita.sjv.io^
 ||cosmosvoice.com^
 ||cosmoswebservices.com^
@@ -551507,6 +551539,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||coyaar.000webhostapp.com^
 ||coyanco.hasoffers.com^
 ||coyara.com^
+||coybkobhdlozt.site^
 ||coycats.com^
 ||coydogmurph.com^
 ||coye.bitember.com^
@@ -568736,6 +568769,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||crannyadministervolunteer.com^
 ||cransten.clickfunnels.com^
 ||crantastic.rpxnow.com^
+||crantsbenthal.com^
 ||crantscopart.com^
 ||cranyerika.rest^
 ||cranyundue.com^
@@ -581050,6 +581084,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||cvoyrn.astotel.com^
 ||cvparfait.com^
 ||cvpdkmzxvnzng.online^
+||cvpfagxkjdiih.space^
 ||cvpicp.xyz^
 ||cvpixel.adfalcon.com^
 ||cvportal-test.eu-west-1.elasticbeanstalk.com^
@@ -610835,6 +610870,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||daffodilacorn.com^
 ||daffodilalder.com^
 ||daffodilbooks.ck.page^
+||daffodilforest.me^
 ||daffodilfrost.mobi^
 ||daffodilgift.com^
 ||daffodilhealth.com^
@@ -638405,6 +638441,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||diabetly.com^
 ||diabio.shop^
 ||diabitiki-poria.gr^
+||diabiuzelhodf.space^
 ||diablaardiente.energysexy.com^
 ||diablesofficial.net^
 ||diablo.hasoffers.com^
@@ -639770,6 +639807,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||diffusionsubletunnamed.com^
 ||difge5g.adelaidepipeband.com^
 ||difgo4.wixsite.com^
+||difhatuunumlc.space^
 ||difiaba.refersion.com^
 ||dificaux.com^
 ||difice-milton.com^
@@ -641996,6 +642034,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||diocesiscelaya.onesignal.com^
 ||diochra.com^
 ||dioclothingnyc-app.clickfunnels.com^
+||dioclvvutqfbb.website^
 ||diodecart.com^
 ||diodefs.net^
 ||diodental.com^
@@ -648461,6 +648500,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||dnecea.vacances-lagrange.com^
 ||dnectogo.org^
 ||dneilsen.clickfunnels.com^
+||dnejwxlgxrxha.space^
 ||dnelist.com^
 ||dnelsen.clickfunnels.com^
 ||dnemkhkbsdbl.com^
@@ -677805,6 +677845,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||dunill.com^
 ||dunin.net^
 ||dunistech.ng^
+||dunitickillers.cfd^
 ||duniyaajeeb.000webhostapp.com^
 ||duniyahost.com^
 ||duniz.xyz^
@@ -685563,6 +685604,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ebchimera.net.daraz.com^
 ||ebcinteractivemap-prod-a3cmd0gqfuewcef0.z01.azurefd.net^
 ||ebcloudapp-emailvision-partner.net.daraz.com^
+||ebcntgtuueksr.site^
 ||ebcom.112.2o7.net^
 ||ebconnect24.clickfunnels.com^
 ||ebcrsdt3wf4x0d3w.azure.net.daraz.com^
@@ -691959,6 +692001,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||edshookherhead.org^
 ||edsi.actonsoftware.com^
 ||edsimmons1.clickfunnels.com^
+||edsiobllukpcq.space^
 ||edsiteadmine-interaction.net.daraz.com^
 ||edskes.com.site-id.nl^
 ||edsnoke.clickfunnels.com^
@@ -693193,6 +693236,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||eewdrt.fashiontofigure.com^
 ||eewen.xyz^
 ||eewiley.clickfunnels.com^
+||eewoocyglohps.website^
 ||eewqlmtwdsron.space^
 ||eexdpbhuaohsx.online^
 ||eexi.doma2.info^
@@ -693682,6 +693726,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||efol.com^
 ||efollet.7eer.net^
 ||efollett.7eer.net^
+||efonhlozhvqht.website^
 ||efoods.com.cn^
 ||efoods.go2cloud.org^
 ||efoods.hasoffers.com^
@@ -708586,6 +708631,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||emtibuesp.gov.co^
 ||emtiyazapparelslimited.com^
 ||emtkb.rdtk.io^
+||emtladqsadoid.site^
 ||emtlogistic.com^
 ||emto277627.hasoffers.com^
 ||emtomcatlvision.panel.net.daraz.com^
@@ -724869,6 +724915,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||evenless.de^
 ||evenmedia.com^
 ||evenox.org^
+||evensankouwhorls.cfd^
 ||evensi.tapfiliate.com^
 ||evension.com^
 ||evensongs.com.au^
@@ -729679,6 +729726,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||exonflex.com^
 ||exoode.com^
 ||exoogle.com^
+||exoogtdollarh.website^
 ||exopay.ru^$third-party
 ||exoplanetexploration.xyz^
 ||exoplayerbackup.world^
@@ -732498,6 +732546,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ezicus.com^
 ||ezidealz.com^
 ||ezidygd.com^
+||ezifkyjexqllh.space^
 ||ezifleet.com^
 ||ezigy2e7.emltrk.com^
 ||ezijyfiq.xyz^
@@ -745737,6 +745786,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ferreterialand.cl^
 ||ferreteriavictor.com.ar^
 ||ferreting.statesparkle.com^
+||ferretocean.com^
 ||ferrettconsulting.com^
 ||ferries2france.com^
 ||ferriestaxon.com^
@@ -747753,6 +747803,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||fidget.site^
 ||fidgetoys.clickfunnels.com^
 ||fidgetyhands.clickfunnels.com^
+||fidia-ads.com^$third-party
 ||fidiasapp.com^
 ||fidicaldesk006.000webhostapp.com^
 ||fidijykiinczk.site^
@@ -756487,6 +756538,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||flowise.tbllad.com^
 ||flowjo.lpages.co^
 ||flowjo.software.informer.com^
+||flowkgurdlepenlop.cfd^
 ||flowleadsmedia.go2cloud.org^
 ||flowline.xyz^
 ||flowlion.clickfunnels.com^
@@ -757875,6 +757927,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||fnmcmqnijiluu.space^
 ||fnms0aqf.emltrk.com^
 ||fnmtwt.xyz^
+||fnnelfsimplvn.site^
 ||fnney.top^
 ||fnni.com.112.2o7.net^
 ||fnnjbx.xyz^
@@ -759468,6 +759521,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||fopbjpgoe.weebly.com^
 ||fopduzolpqdue.space^
 ||foper.coolinc.info^
+||fophfcatttuvv.site^
 ||fopksr.icu^
 ||foplingstikine.cfd^
 ||fopp.xyz^
@@ -763392,6 +763446,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||fpgedsewst.com^
 ||fpgedsewst.com^$popup
 ||fpghll.rossmann.hu^
+||fpgiluqlshtrv.site^
 ||fpgjtv.xyz^
 ||fpgmcei.com^
 ||fpgo.ru^
@@ -763401,6 +763456,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||fphfdx.partswarehouse.com^
 ||fphipexqhwmwt.space^
 ||fphowto.com^
+||fphsbzshhoyki.space^
 ||fphzedckwhuab.website^
 ||fpida.amphi.jp^
 ||fpida.bodybook.jp^
@@ -780113,6 +780169,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||fyptlt8x63uch6jo.administrator.net.daraz.com^
 ||fyptlt8x63uch6jo.partner.net.daraz.com^
 ||fyptt.xyz^
+||fypwkoozuozwc.website^
 ||fyqpx6e25fhrv2mn.summer.net.daraz.com^
 ||fyqvlsvraskhk.online^
 ||fyr8x.rdtk.io^
@@ -780330,6 +780387,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||fzomznhnpgxee.website^
 ||fzontuovkown.com^
 ||fzooo.com^
+||fzoxavku.in^
 ||fzoypgornqpef.online^
 ||fzpdlm.com^
 ||fzpeq.adj.st^
@@ -782186,6 +782244,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||gagonmycock.com^
 ||gagpetwet.com^
 ||gagreport.com^
+||gagsijpinbul.de^
 ||gagysn.floward.com^
 ||gah.fullcloud.org^
 ||gahabg23.000webhostapp.com^
@@ -788859,6 +788918,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||gdata.co.kr^
 ||gdatanow.com^
 ||gdaves.adx1.com^
+||gdaysvljfwnrj.space^
 ||gdayworld.getclicky.com^
 ||gdb-converter.clerican.com^
 ||gdbb.ipv6news.info^
@@ -796333,6 +796393,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ghgtbmkf.s3-website-us-west-2.amazonaws.com^
 ||ghgtugyduggtyg.000webhostapp.com^
 ||ghhcbi.xyz^
+||ghhddgifxgpiy.space^
 ||ghhfffdd.000webhostapp.com^
 ||ghhghytyj.000webhostapp.com^
 ||ghhgq.com^
@@ -801119,6 +801180,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||gkj.cn^
 ||gkj4aexo.emltrk.com^
 ||gkjahh.com^
+||gkjeqqypqhzfa.space^
 ||gkjfyy.com^
 ||gkjhqt.xyz^
 ||gkjiqxvktjmla.site^
@@ -816620,6 +816682,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||gratchit.com^
 ||grated.com^
 ||grateful-desk.com^
+||gratefulcarbon.com^
 ||gratefulcrane.pro^
 ||gratefuldawn.com^
 ||gratefuldead.io^
@@ -816761,6 +816824,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||graviator.ucoz.ru^
 ||gravicjibbs.com^
 ||gravicmessiah.space^
+||gravicushabti.com^
 ||gravida.life^
 ||gravidanzasintomi.com^
 ||gravitationtaxpayer.com^
@@ -817126,6 +817190,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||greatcarrates.com^
 ||greatcause6.xyz^
 ||greatcause9.xyz^
+||greatcello.com^
 ||greatchicagorealestate.com^
 ||greatchime.mobi^
 ||greatchin.site^
@@ -822933,6 +822998,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||guiserdewax.com^
 ||guiserviplus.com.ve^
 ||guisianoutyardwee.cfd^
+||guisianslowly.rest^
 ||guisinart.com^
 ||guisis.com^
 ||guitag.com^
@@ -825251,6 +825317,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||gyaoh.info^
 ||gyapnu.xyz^
 ||gyapomcare.com^
+||gyarplawuvnxi.site^
 ||gyarvv.xyz^
 ||gyassacrunk.cyou^
 ||gyatrikatwalbhandari.com^
@@ -834966,6 +835033,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||hdgchamber.com^
 ||hdggdgdgdgd.000webhostapp.com^
 ||hdggrhgzgptxg.site^
+||hdghpzhjqgivd.site^
 ||hdgj77.com^
 ||hdglobal3.112.2o7.net^
 ||hdgo.cc/statistics/
@@ -838919,6 +838987,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||helpfulbrass.com^
 ||helpfulbrush.com^
 ||helpfulcloister.com^
+||helpfuldrum.com^
 ||helpfulgate.com^
 ||helpfulheadlines.xyz^
 ||helpfulmaple.com^
@@ -841362,6 +841431,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||hfuc.activityprog.site^
 ||hfufkifmeni.com^
 ||hfugukhcea.com^
+||hfuor3hxofjhjvukj.rest^
 ||hfusiuuqknbwy.site^
 ||hfut.firstlight.cn^
 ||hfuu.firstlight.cn^
@@ -845716,6 +845786,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||hivrngopujhjn.online^
 ||hivrounds.net^
 ||hivuxuonibnte.space^
+||hivx3auh.xyz^
 ||hiwajp.xyz^
 ||hiwal.com^
 ||hiwapi.com^
@@ -848390,6 +848461,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||hoikubox.silveregg.net^
 ||hoikushigoto.silveregg.net^
 ||hoilop.com^
+||hoilrmnpsnqds.online^
 ||hoilton.sjv.io^
 ||hoimail.com^
 ||hoimaivang.com^
@@ -860298,6 +860370,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||htncle.xyz^
 ||htneakzcupxkt.space^
 ||htnhbz.xyz^
+||htnibirsppwyx.online^
 ||htnr3qm.cn^
 ||htnsump3.100free.com^
 ||htnsump3.greatnow.com^
@@ -860325,6 +860398,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||htpassociates.reachlocal.com^
 ||htpebh-launches.appsflyersdk.com^
 ||htpetory-car21.net.daraz.com^
+||htpgfceptxrel.online^
 ||htphu.eventbtite.com^
 ||htpjpp.xyz^
 ||htpld.cam^
@@ -862414,6 +862488,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||hukcoburg.tt.omtrdc.net^
 ||hukct.rdtk.io^
 ||huke.blog.shinobi.jp^
+||hukeiryozjtkq.site^
 ||hukejuke.com^
 ||huketi.xyz^
 ||hukfas.info^
@@ -862522,6 +862597,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||hulutv.online^
 ||huluv1.hb.tt.omtrdc.net^
 ||huluvideoanalytics.demdex.net^
+||hulverdrownds.click^
 ||hulvertaluks.cyou^
 ||hulyagedikci.com^
 ||hulybarbut.life^
@@ -874546,6 +874622,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ikgcvcbn.emltrk.com^
 ||ikgdh6ph-ios.mobile-messenger.intercom.com^
 ||ikggmz.xyz^
+||ikgkbzkaxdbxn.website^
 ||ikgqgwyopctjn.site^
 ||ikgvweawtkcqx.online^
 ||ikhanentertainment.com^
@@ -874896,6 +874973,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ilcentrodelsole.org^
 ||ilchokak.co.kr^
 ||ilclubdellesei.blog^
+||ilclzyxzuklgk.online^
 ||ilcoloreviola.info^
 ||ilcpowerbrand.com^
 ||ilculozen.blogspot.com^
@@ -882645,6 +882723,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||implementtransmitted.com^
 ||impleotv.site^
 ||implialelegiac.com^
+||implialrober.click^
 ||implicated.vigorsign.com^
 ||implicative-passeng.000webhostapp.com^
 ||implicit.hasoffers.com^
@@ -892231,6 +892310,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||innerwinds.com^
 ||innerworkofimpactdeepdives.gr8.com^
 ||innessabigeat.space^
+||innestackey.cfd^
 ||innetflix.com^
 ||innetworkcom.it^
 ||inneverebbero815.panoramabase.ws^
@@ -901143,6 +901223,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ionut.hionline.org^
 ||ionutantochi.com^
 ||ionutpreda.xyz^
+||ionvcvvccmgnv.online^
 ||ionwindonpetropic.info^
 ||ioo6ca9.rdtk.io^
 ||ioobtchinryox.online^
@@ -901483,6 +901564,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||iotworldtoday.com.ssl.sc.omtrdc.net^
 ||iou089uou09.000webhostapp.com^
 ||iou34gst.emltrk.com^
+||ioudibrachtowie.cfd^
 ||ioufinancial.mktoweb.com^
 ||iouhjg.flu.cc^
 ||ioulia-akhmadeeva.net^
@@ -903791,6 +903873,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||iqmodels.ru^
 ||iqnbe.top^$third-party
 ||iqnftt.xyz^
+||iqnhfudzyligc.site^
 ||iqnpost-pl.top^
 ||iqnsas.com^
 ||iqo.com.mx^
@@ -911643,6 +911726,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||jaguarlandroveresanalytics.solution.weborama.fr^
 ||jaguarsdao.matomo.cloud^
 ||jaguarsjersey.net^
+||jagvbmfhxsioc.space^
 ||jagvir.me^
 ||jagy23seller.carrot.com^
 ||jahaadbeckford.clickfunnels.com^
@@ -913539,6 +913623,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||jawhhar.shop^
 ||jawholeminable.com^
 ||jawhrattabrbur.com^
+||jawhxdhspstei.website^
 ||jawhye.com^
 ||jawi55v.000webhostapp.com^
 ||jawigcqrumbez.space^
@@ -917176,6 +917261,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||jghzolufdgefs.website^
 ||jgid.firstpromoter.com^
 ||jgieklrrgjcjp.site^
+||jgikuaculehhl.site^
 ||jgilbert.sizzlesilver.com^
 ||jgilfdtgcefgx.online^
 ||jgioutdooradvertising1-my.sharepoint.com^
@@ -919244,6 +919330,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||jkcoolrides.com^
 ||jkcvid.xyz^
 ||jkd-030202.pe.hu^
+||jkdakdjwfswto.site^
 ||jkdds.weebly.com^
 ||jkdesign.lt^
 ||jkdforum.com^
@@ -924664,6 +924751,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||jqcebapfvycrv.site^
 ||jqceiv.mirtesen.ru^
 ||jqchmauxbwkru.online^
+||jqcjsrfqebhmx.online^
 ||jqcleaningsolutions.com^
 ||jqddamlnhs2t4uou.docs.net.daraz.com^
 ||jqddamlnhs2t4uou.partner.net.daraz.com^
@@ -925024,6 +925112,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||jrgapps.000webhostapp.com^
 ||jrgeqriwwfaoc.online^
 ||jrgercke.clickfunnels.com^
+||jrgfyscoaiwpf.space^
 ||jrghiftjhpkdv.website^
 ||jrglthgz.com^
 ||jrgm.com^
@@ -927072,6 +927161,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||juhger.com^
 ||juhll.hasoffers.com^
 ||juhm5eps.micpn.com^
+||juhmvfclzttnd.space^
 ||juhn.cn^
 ||juhongchang.com^
 ||juhoturpeinen.com^
@@ -928793,6 +928883,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||jvrppsfgbhesf.site^
 ||jvrub.voluumtrk.com^
 ||jvrwil.gabor.de^
+||jvrzdnaailvqj.site^
 ||jvrzpetgsgqvy.space^
 ||jvs.price.ru^
 ||jvsaul.clickfunnels.com^
@@ -928988,6 +929079,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||jwjs.mjt.lu^
 ||jwjtbna.com^
 ||jwkexnqakskaj.online^
+||jwkgmcrrpxgqw.website^
 ||jwlabsolutions.com^
 ||jwladmin.jeanswelove.com^
 ||jwljj.adsb4track.com^
@@ -930465,6 +930557,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||k6kw.mjt.lu^
 ||k6kzpxc0xej0khts.partner.net.daraz.com^
 ||k6nrp38lfi03c9d2.net.daraz.com^
+||k6nuljq6vq4ppuvorou3vgfo38b3cwkr1.cfd^
 ||k6o76u0i.emltrk.com^
 ||k6pwy.voluumtrk.com^
 ||k6r.net^
@@ -931199,6 +931292,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||k8vn03.com^
 ||k8vu.adj.st^
 ||k8x3xjunl4ku9jh78z7tb6.cfd^
+||k8xqz5tfzi3lxq3.rest^
 ||k8y6.adj.st^
 ||k8y8.mjt.lu^
 ||k8zcheekymonkeyz.com^
@@ -934339,6 +934433,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||katefreshwater.com.au^
 ||katefstewart.icu^
 ||katege.000webhostapp.com^
+||kategemmulestichic.cfd^
 ||kategibsonevents.com^
 ||kategoriaroli.click^
 ||kategrace.com^
@@ -935301,6 +935396,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||kbgoti.000webhostapp.com^
 ||kbgraphic.com^
 ||kbgxjb.com^
+||kbhcbdmtsbthq.space^
 ||kbheatingfurnacecooling.com^
 ||kbhfgtanefcxr.website^
 ||kbhgyvoquqcfz.online^
@@ -935431,6 +935527,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||kbta.kr^
 ||kbtaxdevisers.clickfunnels.com^
 ||kbtb8.rdtk.io^
+||kbtbilprpaxzm.online^
 ||kbtelecom.0-132.net.daraz.com^
 ||kbtg-mid-prod1-1.campaign.adobe.com^
 ||kbtg-mid-prod1.campaign.adobe.com^
@@ -935980,6 +936077,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||kdpr5r28bn5961wi.net.daraz.com^
 ||kdprvirtual.com^
 ||kdpxgr.travellink.no^
+||kdqplgwdhujbv.online^
 ||kdqytm.vipre.com^
 ||kdr6jmomc5yuoqhv9x95.maherstcottage.com.au^
 ||kdr8etp22t.ru^
@@ -942649,6 +942747,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||kjrastwgntzqe.website^
 ||kjrdigitalmarketing.clickfunnels.com^
 ||kjrspnbf.xyz^
+||kjruofmkszebi.site^
 ||kjsa.com^
 ||kjsdi.kalphinc.com^
 ||kjsgrowingminds.com^
@@ -944137,6 +944236,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||knbsystem.pl^
 ||knbwodrdklv.yi.org^
 ||knc.mix-legl.top^
+||kncadhtcihblq.website^
 ||kncecafvdeu.info^
 ||knchaircut.com^
 ||kncmcedprghia.space^
@@ -944758,6 +944858,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||knxcyvvibuvde.website^
 ||knxnrqidbmlen.site^
 ||knyagna.ru.xsph.ru^
+||knyizbwtloehg.website^
 ||knymhv.ariat.com^
 ||knynfd.xyz^
 ||knyoebx.com^
@@ -953019,6 +953120,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||krpzrjejyniif.online^
 ||krq.com^
 ||krq5ttcv.micpn.com^
+||krqeabshyxnbp.space^
 ||krqedi.xyz^
 ||krqmfmh.com^
 ||krqno0nwqr0nzcuh.azure.net.daraz.com^
@@ -958607,6 +958709,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||lackblist.com^
 ||lackedta.cyou^
 ||lackeygames.com^
+||lackeypucker.click^
 ||lackeysailing.com^
 ||lackeysnaiobowels.cfd^
 ||lackinulose.com^
@@ -960562,6 +960665,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||landmarkpropertybuyers.co.uk^
 ||landmarkservice.lightning.force.com^
 ||landmass.newerabacgiang.com^
+||landmengingers.cfd^
 ||landmilbonzery.com^
 ||landminesurvivorscambodia.org^
 ||landmodo.leadpages.co^
@@ -961156,6 +961260,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||lapismizzle.cyou^
 ||lapisspits.life^
 ||lapitec.eu^
+||lapithinswept.cfd^
 ||lapkiu.shop^
 ||laplace.grapeshot.co.uk^
 ||laplace.hasoffers.com^
@@ -961529,6 +961634,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||larkinflate.com^
 ||larklilac.com^
 ||larkocean.com^
+||larksnonairzachun.cfd^
 ||larkthunder.me^
 ||larkyabandum.com^
 ||larmeksa.com^
@@ -966612,6 +966718,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||learnthequran.com^
 ||learnthetarot.com^
 ||learntinga.com^
+||learntkilning.com^
 ||learntoblog.leadpages.co^
 ||learntobuyantiques.com^
 ||learntodesign.website^
@@ -967140,6 +967247,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ledoux.io^
 ||ledouxenterprises.clickfunnels.com^
 ||ledovastenavir.cz^
+||ledqodgbcnrvc.site^
 ||ledrewrooney.blogspot.com^
 ||ledrx.com^
 ||leds.home.mindspring.com^
@@ -967258,6 +967366,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||leekaz2.000webhostapp.com^
 ||leekder.site^
 ||leekichtoniztomilero.cfd^
+||leekycicalas.com^
 ||leela-skyvillas.com^
 ||leela.chello.at^
 ||leela.clickfunnels.com^
@@ -979876,6 +979985,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||lirav.com^
 ||lireetrelire.unblog.fr^
 ||lireset-ln-1.net.daraz.com^
+||lirgplfvwhbjd.space^
 ||liribd.postaffiliatepro.com^
 ||lirik-lagu-kristen.accountkit.com^
 ||lirinka.ucoz.ru^
@@ -982641,6 +982751,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ljjinnxdcknpy.online^
 ||ljjjqckexjjkf.space^
 ||ljjxc.com^
+||ljjxvolmwnilz.site^
 ||ljjyqv.gametrade.jp^
 ||ljkeuetrgzouh.space^
 ||ljklwagzynotx.website^
@@ -993621,6 +993732,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||lqpub.kirubaiye.com^
 ||lqpzdi.coppel.com^
 ||lqqbaojia.com^
+||lqqmyyszrvvsz.space^
 ||lqqrvip.cn^
 ||lqqvc.com^
 ||lqqzz.com^
@@ -994028,6 +994140,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||lsfzlt.mschina2014.com^
 ||lsg.hasoffers.com^
 ||lsg.me^
+||lsgahgkflbqwk.website^
 ||lsgi-mp.tt.tt.omtrdc.net^
 ||lsgi.tt.omtrdc.net^
 ||lsgkk.rdtk.io^
@@ -994726,6 +994839,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||lucarelli.ch^
 ||lucargandesq.org^
 ||lucario.info^
+||lucarneindazin.click^
 ||lucars.cz^
 ||lucas.hasoffers.com^
 ||lucas.onesignal.com^
@@ -1004837,6 +1004951,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||mahara2.msa.tt.omtrdc.net^
 ||maharaj.leaddyno.com^
 ||maharishi.d1.sc.omtrdc.net^
+||maharmagbote.com^
 ||mahasagar.com^
 ||mahasiswajenius.com^
 ||mahaspin1.xyz^
@@ -1055535,6 +1055650,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||mettle.app.link^
 ||mettlemusic.com^
 ||mettlertoledointernational.demdex.net^
+||mettlesclyses.com^
 ||metttt.elespcoinn.site^
 ||mettur.com^
 ||metumcskkwalet.weebly.com^
@@ -1057578,6 +1057694,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||miatip.cn^
 ||miattservices.att.com.mx^
 ||miaudogs.pt^
+||miauerjacktar.rest^
 ||miave.lenterritorial.com^
 ||miawcat.me^
 ||miaxxx.com^
@@ -1076279,6 +1076396,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||mmsubtitles.co^
 ||mmsvg.n.shifen.com^
 ||mmsvnwwhayokq.space^
+||mmswagedarxou.online^
 ||mmswch.xyz^
 ||mmszvnkjrh.data.adobedc.net^
 ||mmszxc.top^
@@ -1080478,6 +1080596,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||moipersonsaitik.ucoz.ru^
 ||moira-101.com^
 ||moirabeauty.refersion.com^
+||moirabushier.com^
 ||moirafoxbooks.com^
 ||moiraireach.com^
 ||moiraitrutine.com^
@@ -1084478,6 +1084597,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||motifmind.org^
 ||motigo.com^
 ||motilaloswal.net^
+||motilebitless.com^
 ||motileshoofed.rest^
 ||motilityads.hasoffers.com^
 ||motilo.hasoffers.com^
@@ -1086930,6 +1087050,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||mquvqdhzgfyjl.com^$third-party
 ||mquwyx.engelhorn.de^
 ||mqvfeluelrzej.space^
+||mqvnmbgburfti.website^
 ||mqvyob.vidaxl.fi^
 ||mqw.adj.st^
 ||mqwaoumfgexuq.site^
@@ -1093808,6 +1093929,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||mudhands.com^
 ||mudiescustomcreations.com^
 ||mudifore-client.spotx.tv^
+||mudircotrine.cfd^
 ||mudithaeldershome.com^
 ||mudkipz.ws^
 ||mudkyzmsm.com^
@@ -1103766,6 +1103888,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||mxtrafficrtb.com^
 ||mxtraining.be^
 ||mxtsr.com^
+||mxttduofnnbtr.website^
 ||mxttrf.com/vast.xml
 ||mxttrf.com^
 ||mxttrf.com^$popup
@@ -1111513,6 +1111636,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||naamaranfoodstylist.com^
 ||naamasprings.com^
 ||naambonder.com^
+||naamcaicklecancrum.cyou^
 ||naampone.com^
 ||naamras.com^
 ||naano.health^
@@ -1111623,6 +1111747,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||nabonline.aba.ae^
 ||nabors2020index-farm.q4web.com^
 ||naborutmyrq.top^
+||nabpcwbnhpgcw.site^
 ||nabpilotdemo.kampyle.com^
 ||nabrianao.000webhostapp.com^
 ||nabshhjfioooriutuh.site^
@@ -1148893,6 +1149018,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||nq8v.mjt.lu^
 ||nq952vx3sg2vfqbp.partner.net.daraz.com^
 ||nq95ihw6l9bwzuy.cfd^
+||nqaaevcimwrep.online^
 ||nqacsh.boosted.dk^
 ||nqafceojyguew.website^
 ||nqanzwfrenvjw.online^
@@ -1160347,6 +1160473,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ntb2mn4t8upflcq1hjl8pnqzacmoa1514617902.nuid.imrworldwide.com^
 ||ntbackup-actor.msclogextravaganza.com^
 ||ntbbixmv.com^
+||ntbethewxnyoe.online^
 ||ntbhq.org^
 ||ntbyfjcnwiqfhx.com^
 ||ntbyll.com^
@@ -1160871,6 +1160998,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||nubo-rcon.000webhostapp.com^
 ||nubody.clickfunnels.com^
 ||nubodyofdallas.com^
+||nubsdkkpypeic.website^
 ||nubseech.com^
 ||nubumwpmqpslh.website^
 ||nuby.co.il^
@@ -1161906,6 +1162034,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||nuttentool.ddns.net^
 ||nutterguava.cyou^
 ||nutterly.co^
+||nuttersjundies.com^
 ||nuttiq.xyz^
 ||nuttsuke.diaryhub.com^
 ||nuttyorganization.com^
@@ -1162296,6 +1162425,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||nvxgxuthh.com^
 ||nvxjal2wnlw4ery7.partner-pay.net.daraz.com^
 ||nvxlag.liligo.fr^
+||nvxngvfxmnwlg.website^
 ||nvxntvdttjbrg.site^
 ||nvxnxpia.000webhostapp.com^
 ||nvxxspkywoqig.space^
@@ -1162383,6 +1162513,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||nwdjmbqeebpzn.site^
 ||nwdknqxufibrh.site^
 ||nwdsgvmnaklvf.site^
+||nwdttevjdtrzv.online^
 ||nwe.corp.com^
 ||nwea.bitbucket.io^
 ||nwea.force.com^
@@ -1163756,6 +1163887,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||nzsr.mjt.lu^
 ||nzt-news.club^$third-party
 ||nztlkspnxelbz.site^
+||nztnnohrkcyrc.space^
 ||nztnyavroi.ru.net^
 ||nztravellife.blog.shinobi.jp^
 ||nztrt.top^$third-party
@@ -1177890,6 +1178022,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||olsmeroufuvzv.website^
 ||olson.starpowerusa.com^
 ||olsonrealest8main.carrot.com^
+||olsotbftyyhfc.space^
 ||olspyo.laredoute.co.uk^
 ||olstravel.com^
 ||olsuswaenergy.com^
@@ -1193469,6 +1193602,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||otheve.beacon.qq.com^
 ||othhxcgwdtpl.com^
 ||othi.mooo.com^
+||othihtpfsaujv.site^
 ||othinensile.cfd^
 ||othisf.tagomago.pl^
 ||othisi.zammad.tt.omtrdc.net^
@@ -1195711,6 +1195845,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||output.pxf.io^
 ||output.skimresources.com^
 ||outputter.io/uploads/$subdocument
+||outracewagatibanquo.cyou^
 ||outradio.myradiotoolbar.com^
 ||outragedisgraceful.com^
 ||outrageousclick.com^
@@ -1197741,6 +1197876,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||oxy.ossbe.pp.ua^
 ||oxy.qualtrics.com^
 ||oxyacidalogia.com^
+||oxyazoportate.cfd^
 ||oxybe.com^
 ||oxyberberine.gr.com^
 ||oxybul.commander1.com^
@@ -1198320,6 +1198456,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ozvlyz.justmusic.de^
 ||ozvmsmvmbxlfg.site^
 ||ozvnfh.com^
+||ozvodrap.de^
 ||ozvova.xyz^
 ||ozvxfq69v9qt7ep9.cyou^
 ||ozvxkyqzaski.in^
@@ -1208669,6 +1208806,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||parshvajewels.shop^
 ||parsianbook.com^
 ||parsiaplast.com^
+||parsicarolerexolete.cyou^
 ||parsimaj.com^
 ||parsimoniousinvincible.net^
 ||parsimoniouspolice.com^
@@ -1230486,6 +1230624,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||pdg.com^
 ||pdgifgpbfasrb.online^
 ||pdgos.com^
+||pdgpnhkixqobm.online^
 ||pdguce.xyz^
 ||pdgxflauvvk.me^
 ||pdharrtner.net.daraz.com^
@@ -1240052,6 +1240191,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||pig.nigano.com^
 ||pig.notion.chat^
 ||piga.co.id^
+||pigdomlaulauantar.cyou^
 ||pigenclikdernegi.pushengage.com^
 ||pigeon.adform.com^
 ||pigeon.alicdn.com^
@@ -1248546,6 +1248686,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ploci.000webhostapp.com^
 ||plocia.com^
 ||plockcomes.com^
+||ploczvfjxuaxf.space^
 ||plodovie.ru/wp-content/sno*.js
 ||plodpicture.com^
 ||plodrat.com^
@@ -1254660,6 +1254801,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||poosta.top^
 ||poostith.net^
 ||poosugap.com^
+||pootchimergrander.cfd^
 ||pootytacanahatless.cfd^
 ||poovarboatingclub.com^
 ||poows.com.br^
@@ -1258609,6 +1258751,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||poseunprofessionalspecific.com^
 ||poseursaedine.click^
 ||poseursrumble.digital^
+||poseurstariri.com^
 ||poseurtwicet.digital^
 ||posewa.com^
 ||posewardenreligious.com^
@@ -1261841,6 +1261984,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ppaz1.qualtrics.com^
 ||ppaz7vfovri9guawyoeey4fwjxmoi1505449600.nuid.imrworldwide.com^
 ||ppb35.stage.tt.omtrdc.net^
+||ppbayqxrrqhsf.website^
 ||ppbb3.com^
 ||ppbbhvizrkryo.website^
 ||ppbc.home.mindspring.com^
@@ -1263128,6 +1263272,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||prawnspieltragia.cfd^
 ||prawntimetableinflux.com^
 ||prawnyattorns.com^
+||prawnyclomped.cfd^
 ||prawo.asmucol.com^
 ||prawo.taxility.com^
 ||prawojazdy-poznan.com.pl^
@@ -1266432,6 +1266577,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||prieleke.emrahhattat.com^
 ||priem.hasoffers.com^
 ||priep.actionfrancaise.net.daraz.com^
+||prierbloopagalena.cyou^
 ||prierhirsute.cfd^
 ||priest.gdn^
 ||priestboundsay.com^
@@ -1276119,6 +1276265,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||psting.weebly.com^
 ||pstk.campaigner.com^
 ||pstlaswi.blogspot.com^
+||pstlzvltrtruj.space^
 ||pstmrk.it^
 ||pstopening.rest^
 ||pstore.info^
@@ -1285450,6 +1285597,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||qfthkikdoahsw.space^
 ||qftpgz.socarrao.com.br^
 ||qftqw.voluumtrk.com^
+||qfukcmhvgtjkp.space^
 ||qfukqynwbmatq.space^
 ||qfvedpldkde.com^
 ||qfvqnfsrhdidl.website^
@@ -1288089,12 +1288237,14 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||qsxjsy.com^
 ||qsxmlczgojkfr.space^
 ||qsxwdx.com^
+||qsxzijeumalbe.site^
 ||qsyb.adj.st^
 ||qsyoga.com^
 ||qsys.cloud.360safe.com^
 ||qszcdmiwrcxrk.com^
 ||qszftkiylgowv.site^
 ||qszhjnugcayie.space^
+||qszqcceuyxrxw.site^
 ||qt-onlinebusiness.000webhostapp.com^
 ||qt-visual-graph-editor.apponic.com^
 ||qt.comedicbardes.com^
@@ -1290358,6 +1290508,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||qulanding.savetubevideo.com^
 ||qulpnrpviqvgg.website^
 ||qultgdlesbdaw.online^
+||qulvebgvteimi.site^
 ||qumaef.conects.com^
 ||qumagee.com^
 ||qumana.apponic.com^
@@ -1291474,6 +1291625,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||qzi6umuu8tuufzprjnbtp1dcb4io01516669263.nuid.imrworldwide.com^
 ||qzi91h2yx2.data.adobedc.net^
 ||qziwmegsbrg393eo.support.net.daraz.com^
+||qziwudvxehuaw.space^
 ||qzizvxzcdvxnd.website^
 ||qzj6av0fq.info^
 ||qzjbfx.s3.us-east-005.backblazeb2.com^
@@ -1305620,6 +1305772,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||rebootsormers.com^
 ||rebootsuedebinomy.cfd^
 ||rebootv5.adsunflower.com^
+||reboreteiid.com^
 ||reborko.com^$third-party
 ||reborn.hasoffers.com^
 ||rebornads.com^
@@ -1313781,6 +1313934,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||reliablecater.us^
 ||reliableceaseswat.com^
 ||reliablecheats.com^
+||reliablecherry.com^
 ||reliablecoins.net^
 ||reliablecounter.com^
 ||reliablecrown.com^
@@ -1322579,6 +1322733,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||rgirola.sites.uol.com.br^
 ||rgist.jmcdatacentre.com^
 ||rgitc.xyz^
+||rgiwgfsxxdyeb.site^
 ||rgj.com.ssl.d1.sc.omtrdc.net^
 ||rgj.localiq.com^
 ||rgjeansonline.com^
@@ -1323383,6 +1323538,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||riceuniversity.co1.qualtrics.com^
 ||ricewaterh.co^
 ||ricewaterhou.xyz^
+||riceyemil.com^
 ||ricfokd.gigazu.net^
 ||rich-2dom.online^
 ||rich-2info.life^
@@ -1329510,6 +1329666,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ronwoods2.clickfunnels.com^
 ||ronyagario.000webhostapp.com^
 ||ronygn.xyz^
+||ronyonswastabl.rest^
 ||roo.ljuban.by^
 ||roo.ucoz.ru^
 ||roobbet.com^
@@ -1330522,6 +1330679,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||roseschnauzerfamilyhome.store^
 ||rosesdoodles.net^
 ||roseshoppe.xyz^
+||rosespark.info^
 ||rosesrus.ucoz.ru^
 ||rosestreet-my.sharepoint.com^
 ||roset.app^
@@ -1332043,6 +1332201,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||rpersonals.com^
 ||rpeyd.com^
 ||rpeylufgxcrsq.online^
+||rpf9koe6k15rru.cfd^
 ||rpfaces.returnpath.net^
 ||rpfile.ru^
 ||rpfkgf.rp-online.de^
@@ -1335321,6 +1335480,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||rtlog22-normal-useast1a.tiktokv.com^
 ||rtlog22-normal-useast2a.tiktokv.com.domain.name^
 ||rtlplus-relay.iocnt.net^
+||rtlpttfwqxptt.space^
 ||rtlruevcebmkzb.com^
 ||rtlsn5r0rcir.s.adsco.re^
 ||rtlthwjmiqyqh.site^
@@ -1338322,6 +1338482,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||rvptc.online^
 ||rvpxfvzbbww.com^
 ||rvpxhh.xyz^
+||rvpznwrmnvpox.website^
 ||rvqhogobufnywru.nut.cc^
 ||rvqotmr68a3bromi.emailvision.net.daraz.com^
 ||rvr2.adj.st^
@@ -1339432,6 +1339593,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||rzmask.leaddyno.com^
 ||rzmob.hasoffers.com^
 ||rzmolds.com^
+||rzmqlkokibgcp.space^
 ||rzn1cj9bs4z0odkn.net.daraz.com^
 ||rzn6.mjt.lu^
 ||rznahypetwxs.com^
@@ -1347935,6 +1348097,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||safsdvc.com^
 ||saftestrad.000webhostapp.com^
 ||safti1.solution.weborama.fr^
+||saftlyshah.rest^
 ||saftraf.com^
 ||saftraf.com^$third-party
 ||saftycoin.onesignal.com^
@@ -1350978,6 +1351141,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||sanapesoft.com^
 ||sanar.top^
 ||sanarconreiki.org^
+||sanarfovtshi.in^
 ||sanaristikot.net^
 ||sanarparavivir.clickfunnels.com^
 ||sanashley.com^
@@ -1354171,6 +1354335,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||sawaysi.com^
 ||sawb208dxxtby41e.3dfred.net.daraz.com^
 ||sawb208dxxtby41e.aerel.net.daraz.com^
+||sawbucksnyes.com^
 ||sawdust.com.my^
 ||sawdust.net.daraz.com^
 ||sawduststuff.com^
@@ -1358456,6 +1358621,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||scoutcarecovid19.000webhostapp.com^
 ||scoutdoorpress.com^
 ||scoutedbeauty.com^
+||scouterdaw.com^
 ||scoutervayu.com^
 ||scouthibbs.com^
 ||scouthssocmen.com^
@@ -1359490,6 +1359656,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||scxyv.rdtk.io^
 ||scxyzr.shop^
 ||scxzkj.net^
+||scybrvecnzapm.site^
 ||scyd6.ads.tremorhub.com^
 ||scygpw.com^
 ||scygro.za.net^
@@ -1361134,6 +1361301,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||sealed-beam-winters.000webhostapp.com^
 ||sealedair.com.data.adobedc.net^
 ||sealedairchina.com.cn^
+||sealedeng.cyou^
 ||sealedissuedtelly.com^
 ||sealedsimplicitynoun.com^
 ||sealedsnirt.com^
@@ -1380843,6 +1381011,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||sheep.vaxstandby.com^
 ||sheepdog.datadoghq.com^
 ||sheepdogs.org.uk^
+||sheepheath.me^
 ||sheepifying.com^
 ||sheepmans-blog.rpxnow.com^
 ||sheepnaanigans.com^
@@ -1381283,6 +1381452,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||sheratton.com^
 ||sherbatovo-hram.ru^
 ||sherbetangel.co.za^
+||sherbetpeptids.click^
 ||sherbrooke.clickfunnels.com^
 ||sherbrookeveterinaryhousecallservices.com^
 ||sherburnelibrary.org^
@@ -1389367,6 +1389537,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||sinergylatam.co^
 ||sinerjias.com.tr^
 ||sineros.com^
+||sinescaffoy.com^
 ||sinestro.departapp.com^
 ||sinestrol.pro^
 ||sinetrammapa.000webhostapp.com^
@@ -1407033,6 +1407204,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||skuter.c0.pl^
 ||skutkipotracenia.click^
 ||skutovky.szm.com^
+||skuunspvkldcs.online^
 ||skuuter.com^
 ||skuuvilwbkqq9vu4.0-astrologie.net.daraz.com^
 ||skuuy-joingroupwa-nya.000webhostapp.com^
@@ -1409355,6 +1409527,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||slubdamine.top^
 ||slubla.site^
 ||sluccju.com^
+||sludderhussy.com^
 ||sludgedskipper.cyou^
 ||slugashake.rest^
 ||sluggedunbeget.top^
@@ -1415017,6 +1415190,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||smoothlytalking.com^
 ||smoothmicro3.xyz^
 ||smoothmoto.com^
+||smoothoyster.me^
 ||smoothpate.info^
 ||smoothrose.com^
 ||smoothshaper.com^
@@ -1422560,6 +1422734,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||snvc.xyz^
 ||snvcoin.com^
 ||snvddw.com^
+||snvdrsrszucir.site^
 ||snveue.com^
 ||snvkkflgdoekk.site^
 ||snvlk.nltu.edu.ua^
@@ -1429708,6 +1429883,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||spaiaiahash1.kiahl-pak.ppt.dpanda.in^
 ||spaid.pay.clickbank.net^
 ||spaidare.com^
+||spaidkjegucxi.website^
 ||spaiement.000webhostapp.com^
 ||spaimarhwid.gothmoneymarket.com^
 ||spain-poetry.com^
@@ -1435242,6 +1435418,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||srdir-noweskalmierzyce.pl^
 ||srdm.in^
 ||srdsct.com^
+||srdvhznbuyflk.space^
 ||srdzktv.com^
 ||sre-eks-gitlab-1.net.daraz.com^
 ||sre-webhooks.supplyframe.com^
@@ -1451280,6 +1451457,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||stertordorab.com^
 ||stertouring.com^
 ||sterva.com^
+||stervemiconia.com^
 ||steryl.pt^
 ||steskal.home.pl^
 ||stespr.coolinc.info^
@@ -1462058,6 +1462236,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||supaflyvos.net^
 ||supafter.com^
 ||supagiveway.xyz^
+||supahastler.click^
 ||supameme.com^
 ||supamuaythaiphuket.com^
 ||supaoyedsvqnb.site^
@@ -1469230,6 +1469409,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||sxbzksfoahamg.sotreq.net^
 ||sxc.thecoin.pw^
 ||sxcbch2yxgrfxkn2.net.daraz.com^
+||sxcbqshqpgdhj.site^
 ||sxcclxzqbmxvi.space^
 ||sxcdn02.now.sh^
 ||sxcdn03.now.sh^
@@ -1469540,6 +1469720,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||sxzhhz.com^
 ||sxzlycc.com^
 ||sxzmj.cn^
+||sxzosoollowvm.online^
 ||sxzrwvidonkqe.space^
 ||sxzsxm.xyz^
 ||sxztat.com^
@@ -1481072,6 +1481253,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||tdfkidmyynbqu.com^
 ||tdfn.doma2.info^
 ||tdfrhv.xyz^
+||tdfuoumhjnnur.website^
 ||tdfx1tejtgso5fj.about2.adx1.com^
 ||tdgbrj.xyz^
 ||tdgcxz.xyz^
@@ -1490788,6 +1490970,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||tfsohm.xyz^
 ||tfspfo.xyz^
 ||tfsqxdc.com^
+||tfssyounzscaa.site^
 ||tfsviprivacy.nethouse.ru^
 ||tft-test.ru^
 ||tft-test.ru^$popup
@@ -1501632,6 +1501815,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||tilesforafrica.com^
 ||tilesmuzarab.com^
 ||tilesource.ie^
+||tilestalayot.com^
 ||tileswan.cmcm.com^
 ||tileswap.com^
 ||tilf.xyz^
@@ -1526008,6 +1526192,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||truceless-wash.000webhostapp.com^
 ||trucemallow.website^
 ||trucesgabbers.cfd^
+||trucesspoor.cfd^
 ||trucgratuit.com^
 ||truchoicefinancial.actonsoftware.com^
 ||truck--insurance--quotes.com^
@@ -1527809,6 +1527994,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||tsf.company^
 ||tsfidvbipwedg.site^
 ||tsfkjbw.com^
+||tsflwfmjthizq.site^
 ||tsfr1bs-rb.ageless001.filter.clickbank.net^
 ||tsfwzz.xyz^
 ||tsg-wgame-global-0001.ap-southeast-1.log.aliyuncs.com^
@@ -1531895,6 +1532081,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||tweetysweetie.info^
 ||tweezesmalanga.com^
 ||tweezesmewbashful.qpon^
+||tweezesvigia.click^
 ||twefywenfjknsfksdnkjsnkslsdsdcccswwf.000webhostapp.com^
 ||tweglobal.extole.io^
 ||tweirshing.icu^
@@ -1531966,6 +1532153,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||twervlzl.karitas22.corp.com^
 ||twerwew.org^
 ||twes.maxtradefx.info^
+||twesirrukxa.de^
 ||twestarttaki.autos^
 ||twetar.com^
 ||twetch.net^
@@ -1537723,6 +1537911,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||uabnzi58.emltrk.com^
 ||uabpuwz.com^
 ||uabrbzcvkxvax.website^
+||uabukyzidlqex.site^
 ||uabvpjljbbaqa.website^
 ||uac-assets.cdn.inmobi.com^
 ||uac-assets.inmobicdn.net^
@@ -1539930,6 +1540119,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ufeed.ru^$third-party
 ||ufeedback.thruster.info^
 ||ufeibmlb.100free.com^
+||ufemnqffbrwjq.space^
 ||ufeonk.viravira.co^
 ||ufepjobg1m43q8qw6i7dscngroex71513523510.nuid.imrworldwide.com^
 ||ufevea.org^
@@ -1540003,6 +1540193,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ufo.life^
 ||ufo.te.ua^
 ||ufo3661.com^
+||ufocxrumkfgxy.website^
 ||ufod3d75lur0cd45htigvbl57.litix.io^
 ||ufodx.com^
 ||ufoevents.org^
@@ -1541068,6 +1541259,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||uifkmubjsznpb.site^
 ||uifncgofildko.space^
 ||uighnhsbatmdf.store^
+||uigsdahtttukm.site^
 ||uigtcyin.100free.com^
 ||uigtcyin.greatnow.com^
 ||uigtjueucoksh.online^
@@ -1547239,6 +1547431,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||unzb4.app.link^
 ||unzbin.totalh.net^
 ||unzenjerib.net^
+||unzenlutose.cyou^
 ||unzipauscult.com^
 ||unziplify.software.informer.com^
 ||unzj.mjt.lu^
@@ -1547311,6 +1547504,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||uogapk3.ddns.net^
 ||uogapk4.ddns.net^
 ||uogauoga.lt^
+||uogfbhwssmwwd.space^
 ||uoghb4ooechsvg40.bellsouth.net.daraz.com^
 ||uoghb4ooechsvg40.net.daraz.com^
 ||uogokoro.com^
@@ -1554176,6 +1554370,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||usefulcontentsites.com^
 ||usefulcreatebid.com^
 ||usefulforgames.com^
+||usefulgate.biz^
 ||usefulhall.pro^
 ||usefulhead.com^
 ||usefullug.shop^
@@ -1559311,6 +1559506,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||vaatjcfcwvjsa.space^
 ||vaatmetu.net^
 ||vaatmetu.net^$popup
+||vaatukonstwui.space^
 ||vaatzit.autoever.com^
 ||vaav.shop^
 ||vaayua.store^
@@ -1564336,6 +1564532,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||verdecasino-offers.com^
 ||verdecasino-offers.com^$popup
 ||verdecheck.com^
+||verdedot.com^
 ||verdegaalhyacinten.nl^
 ||verdem.xyz^
 ||verdemtv.000webhostapp.com^
@@ -1565845,6 +1566042,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||vf14.com^
 ||vf20.cn^
 ||vf37m.com^
+||vf4wmtnp5fgzhe.rest^
 ||vf5rkgirsir8ska.jpn.com^
 ||vf6hob-adrevenue.appsflyersdk.com^
 ||vf6hob-cdn-settings.appsflyersdk.com^
@@ -1566073,6 +1566271,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||vfxbank.com^
 ||vfxcdhckojsqd.store^
 ||vfxneethan.com^
+||vfxqjgqxwwjvd.online^
 ||vfy-wmail.web.app^
 ||vfyfldhdthlin.space^
 ||vfysu.landbexpressions.com^
@@ -1566446,6 +1566645,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||vhgui.duckdns.org^
 ||vhh.meegmfio.in^
 ||vhh1tw-launches.appsflyersdk.com^
+||vhhjpowvyupxw.site^
 ||vhhnnmhwpcyjj.space^
 ||vhhxnb.xyz^
 ||vhiamqzkvqyhe.space^
@@ -1577637,6 +1577837,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||vj002-lxv.xyz^
 ||vj10.goasds.com^
 ||vj133.infusionsoft.com^
+||vj1qxuz49opx2k1ytxineu97w.rest^
 ||vj409.infusionsoft.com^
 ||vj4ekqhi.emltrk.com^
 ||vj4gqskfidkrkm.000webhostapp.com^
@@ -1578095,6 +1578296,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||vkprover.hop.ru^
 ||vkpublic.000webhostapp.com^
 ||vkpwnuxlgtepw.website^
+||vkqlxflkbldew.online^
 ||vkqqetoprankkek.hop.ru^
 ||vkraina.mooo.com^
 ||vkrbat.xyz^
@@ -1579147,6 +1579349,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||vmro.org^
 ||vmrollymgoqsz.site^
 ||vmrpb.cn^
+||vmrqcgxxscevf.online^
 ||vmru.onesignal.com^
 ||vmrwcy.lejebolig.dk^
 ||vms-beta.boldchat.com^
@@ -1587468,6 +1587671,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||wager.888gamers.com^
 ||wager6.tapfiliate.com^
 ||wagercreative.com^
+||wageredhalest.click^
 ||wagerer-dash.click^
 ||wagerinjects.rest^
 ||wagerinternational.com^
@@ -1588845,6 +1589049,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||waogi.com^
 ||waohg.voluumtrk.com^
 ||waol.blackboad.com^
+||waomcxsrfpheb.space^
 ||waomovie.com^
 ||waonlinehosting.com^
 ||waoooo.xyz^
@@ -1589655,6 +1589860,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||warwickvalleyliving.com^
 ||warwickwmg.eu.qualtrics.com^
 ||warworkunson.top^
+||warwornshendpropjet.cfd^
 ||warxattaj.in^
 ||waryaportfolio.com^
 ||waryfog.com^
@@ -1612384,6 +1612590,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||wefindco.com^
 ||wefixitdc.ositracker.com^
 ||wefixyou.csdownload.me^
+||wefkwoflhslza.online^
 ||weflex.studio^
 ||weflive.com.ssl.sc.omtrdc.net^
 ||weflourish.app.link^
@@ -1621907,6 +1622114,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||wimax.msgfocus.com^
 ||wimaxsavings.hasoffers.com^
 ||wimbiofficial.com^
+||wimbledmiscut.com^
 ||wimbledon.com.102.122.2o7.net^
 ||wimbledon.com.122.2o7.net^
 ||wimbledonsociety.org.uk^
@@ -1622516,6 +1622724,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||windsor.extole.io^
 ||windsor.hasoffers.com^
 ||windsor.logs.roku.com^
+||windsorcacajao.rest^
 ||windsorfestival.monadticketing.com^
 ||windsorfoodspotters.com^
 ||windsorhotelyangon.com^
@@ -1629957,6 +1630166,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||wqriiy.xyz^
 ||wqrkuukxyoi.com^
 ||wqrmkhui86sse0qribl35r3q.quickmarketnow.me^
+||wqrmrtwebvufd.site^
 ||wqrtlewc.com^
 ||wqrwrwqr.myarena.ru^
 ||wqs4.destinia.pt^
@@ -1630261,6 +1630471,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||wrike.wistia.com^
 ||wrikeprod.mktoweb.com^
 ||wrikr.com^
+||wringerstrepspinks.cfd^
 ||wringlesaviour.click^
 ||wrinkle-cream-act-unique.site^
 ||wrinkle-nage.termcrown.com^
@@ -1630706,6 +1630917,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||wrxys.com^
 ||wry-drama.viriditrail.com^
 ||wry.yantao.pp.ua^
+||wrybillacca.com^
 ||wrycomparednutshell.com^
 ||wryfinger.com^
 ||wryfruw.com^
@@ -1631992,6 +1632204,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||wthroughhi.xyz^
 ||wti.infusionsoft.app^
 ||wti.infusionsoft.com^
+||wtigrljbdbnlq.online^
 ||wtisilo.webcindario.com^
 ||wtixdlsaqpaak.space^
 ||wtjh21ja59tgvqkui1dqedb2.plantants.com^
@@ -1632667,6 +1632880,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||wuzhou99.com^
 ||wuzhoujunda.com^
 ||wuzit.pl^
+||wuzzergola.cyou^
 ||wuzzon.hasoffers.com^
 ||wv-law.com^
 ||wv.5.p2l.info^
@@ -1888106,6 +1888320,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||xdssp.mediav.com^
 ||xdsusts.com^
 ||xdsyjbhvukdgo.site^
+||xdtdmtcymplis.site^
 ||xdtkzi.com^
 ||xdtraffic.com^
 ||xdtraffic.com^$popup
@@ -1888349,6 +1888564,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||xenosmussal.com^
 ||xenotechllc.actonsoftware.com^
 ||xenoversecrypto.com^
+||xenptltmlulty.online^
 ||xenrounman.shop^
 ||xenuhetus.com^
 ||xenuhetus.com^$third-party
@@ -1889369,6 +1889585,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||xhub.besttrendzone.us^
 ||xhubqfeixyjvbcdnq.pw^
 ||xhubsxmg.xyz^
+||xhuhfqj3eh3xozg21brv.cfd^
 ||xhumj.voluumtrk.com^
 ||xhumpster.com^
 ||xhunajtipm.com^
@@ -1890637,6 +1890854,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||xkfldp1rce3w9kgpydewoz8frlmn31505450130.nuid.imrworldwide.com^
 ||xkft.voluumtrk.com^
 ||xkfygwyqbecbr.online^
+||xkgjebxajbgom.online^
 ||xkgnno1g9a.info^
 ||xkgpmt.xyz^
 ||xkgtxj.edomator.pl^
@@ -1894383,6 +1894601,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||xnizy.mjt.lu^
 ||xnj0h.mjt.lu^
 ||xnjkdc.xyz^
+||xnjkfvoandbjb.space^
 ||xnjkjowmtijwa.online^
 ||xnjklp.xyz^
 ||xnjkxplrasnqu.space^
@@ -1897782,6 +1898001,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||xwy8m.mjt.lu^
 ||xwy8x.mjt.lu^
 ||xwybypa.xyz^
+||xwyctvdsjtezh.site^
 ||xwykyqfj.com^
 ||xwylsx.xyz^
 ||xwymv.mjt.lu^
@@ -1901170,6 +1901390,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||yaroslavskaya-obl.tt.omtrdc.net^
 ||yarovenkosp.ucoz.ru^
 ||yarpettyhola.com^
+||yarphaashpit.rest^
 ||yarpodshipnik.ru^
 ||yarportal.ru^
 ||yarportal.ru^$object
@@ -1904378,6 +1904599,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||yjq0li-inapps.appsflyersdk.com^
 ||yjq0li-launches.appsflyersdk.com^
 ||yjqcv.com^
+||yjqogzitpdkfb.online^
 ||yjr3.mjt.lu^
 ||yjrad8gf3a2fmaa0.n-switch.net.daraz.com^
 ||yjrb.com.cn^
@@ -1904572,6 +1904794,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ykqapk.aboutyou.si^
 ||ykqxlc.com^
 ||ykraeij.com^
+||ykrtfbybujtvw.space^
 ||ykrvb58e5xcwqrvlz.000webhostapp.com^
 ||ykrywj.com^
 ||yksajgzckykax.website^
@@ -1910126,6 +1910349,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ywzlh.voluumtrk.com^
 ||ywzmvh.trovaprezzi.it^
 ||ywzoxp.xyz^
+||ywzxaiodbxtqw.online^
 ||ywzyhljazdsrx.space^
 ||ywzyz.com^
 ||yx-ads6.com^
@@ -1912441,6 +1912665,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||zamabholqonh.in^
 ||zamane.activeboard.com^
 ||zamanehmedia.matomo.cloud^
+||zamangdegagedess.cfd^
 ||zamanivid.online^
 ||zamante.adhese.com^
 ||zamaraika.ru^$third-party
@@ -1913742,6 +1913967,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||zdkyq.com^
 ||zdldqmail.iohhraisahkumanjah.click^
 ||zdldqo.pens.com^
+||zdllwkdhxumwj.online^
 ||zdlmxwlwmcaqj.space^
 ||zdlnhv.xyz^
 ||zdlnpn.xyz^
@@ -1923759,6 +1923985,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||zrxvw.shop^
 ||zrye.zyblzremebwab.top^
 ||zrygvvxyadvro.site^
+||zryhyrfptqwzs.online^
 ||zrymrr.xyz^
 ||zryydi.com^
 ||zryydi.com^$popup
@@ -1924723,6 +1924950,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||zuxtbu.xyz^
 ||zuxzlneibpenk.website^
 ||zuxzvxmibplsk.website^
+||zuybrovlkcamx.online^
 ||zuyderland.mopinion.com^
 ||zuydpyj3pcfy.clickfunnels.com^
 ||zuygwi.xyz^
@@ -1925529,6 +1925757,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||zxyj.mjt.lu^
 ||zxypenguin.people-group.su^
 ||zxytcjj.com^
+||zxytijhhdfzlr.space^
 ||zxywillbebest.co^
 ||zxyxjx.1039.net^
 ||zxyy.cn^
