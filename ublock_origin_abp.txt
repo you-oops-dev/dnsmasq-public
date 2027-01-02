@@ -1,7 +1,7 @@
 !Title: Users filter you-oops-dev for ubo and abp
-!Last modified: 02 Jan 2027 05:46 UTC
+!Last modified: 02 Jan 2027 07:58 UTC
 !Expires: 1 hours
-!Records: 1930307
+!Records: 1930347
 
 ###-CookieConsentContainer
 ###A9AdsMiddleBoxTop
@@ -38246,6 +38246,13 @@ $~third-party,removeparam=/cdom/i,domain=3dnews.kz|3dnews.ru
 &zoneid=*&direct=$popup
 *###onetrust-consent-sdk
 *##a[href^="https://max.ru/join/"]
+*$all,app=MicrosoftEdgeComRegisterShellARM64.exe
+*$all,app=MicrosoftEdgeUpdate.exe
+*$all,app=MicrosoftEdgeUpdateBroker.exe
+*$all,app=MicrosoftEdgeUpdateComRegisterShell64.exe
+*$all,app=MicrosoftEdgeUpdateCore.exe
+*$all,app=MicrosoftEdgeUpdateOnDemand.exe
+*$all,app=MicrosoftEdgeUpdateSetup.exe
 *$removeparam=appPopYn,domain=m-emart.ssg.com|emart.ssg.com
 *$removeparam=ckwhere,domain=m-emart.ssg.com|emart.ssg.com
 *$removeparam=service_id,domain=m-emart.ssg.com|emart.ssg.com
@@ -399311,6 +399318,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||awin68app.net.awin68app.com^
 ||awings.org^
 ||awinksercial.cfd^
+||awinkzygenid.cfd^
 ||awinningrecord.com^
 ||awinone.flu.cc^
 ||awinsoft.com^
@@ -400177,6 +400185,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||axelglade.attn.tv^
 ||axelitapro.com^
 ||axeljimenez.com^
+||axellandmil.rest^
 ||axellejanocka.com^
 ||axelmetals.cc^
 ||axelmurray.com^
@@ -456052,6 +456061,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||brinshorre.com^
 ||brinstascooter.eccocar.com^
 ||brintneyingraham.clickfunnels.com^
+||brinyfastens.com^
 ||brio-digital.marketingautomation.services^
 ||brio.net.ar^
 ||briogeo.attn.tv^
@@ -466908,6 +466918,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||bxjhlhk.xyz^
 ||bxjsxo.xyz^
 ||bxjzlw.com^
+||bxk5uwp5elomgut.rest^
 ||bxk5zc28i82ahx43.emailvision.net.daraz.com^
 ||bxkhoojkyzdbn.website^
 ||bxkhuffkbmxln.space^
@@ -478166,6 +478177,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||canopicerasion.com^
 ||canopidpunkin.com^
 ||canopusacrux.top^
+||canopusbombopianic.cfd^
 ||canopuseng.in^
 ||canopy.clickfunnels.com^
 ||canopy.salesascenders.com^
@@ -478459,6 +478471,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||cap6.canpeoplefx.site^
 ||capa.hasoffers.com^
 ||capabilityprofiling.com^
+||capablebonnet.biz^
 ||capablebranch.com^
 ||capablecanines.org^
 ||capablecows.com^
@@ -638240,6 +638253,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||dgsj88.com^
 ||dgso.cn^
 ||dgsports-academy.com^
+||dgsqzpjttxfzd.website^
 ||dgssuyuan.com^
 ||dgstan.kinja.com^
 ||dgstpblshng.blueconic.net^
@@ -668471,6 +668485,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||doversion2s.net.daraz.com^
 ||doverweather.com^
 ||doves.io^
+||dovespace.info^
 ||dovetailmktg.clickfunnels.com^
 ||dovetale.com^
 ||dovgaldima.pp.ua^
@@ -865469,6 +865484,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||hwepopmhhsz.com^
 ||hweqiiuuieswg.site^
 ||hweuoe.cyxus.com^
+||hwevhnvdwhqtm.site^
 ||hwevrm.xyz^
 ||hwfinancial.co.uk^
 ||hwfjirlmqpkmh.site^
@@ -915551,6 +915567,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||jbtrust.org.in^
 ||jbtul.com^
 ||jbtzenvvhqaaf.website^
+||jbuancltuhuou.com^
 ||jbuegeejecfca.website^
 ||jbugk.com^
 ||jbunaoloyhrex.space^
@@ -1082586,6 +1082603,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||molex.my.salesforce.com^
 ||molex.sc.omtrdc.net^
 ||molex.tt.omtrdc.net^
+||molgenyssa.click^
 ||molidron.com^
 ||molieskulah.cyou^
 ||moligh.com^
@@ -1118482,6 +1118500,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||nctylivpwhpby.com^
 ||ncu.co1.qualtrics.com^
 ||ncu.kjukenhi.in^
+||ncu94vxntlutce.cfd^
 ||ncua.mpeasylink.com^
 ||ncucctadziasa.website^
 ||ncudainc.com^
@@ -1194700,6 +1194719,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||osge.info^
 ||osgfrontdoor.azurefd.net^
 ||osghosting2.com^
+||osgjpkxnzqmqh.online^
 ||osgmarketing.clickfunnels.com^
 ||osgood.d1.sc.omtrdc.net^
 ||osgoodexcavation.com^
@@ -1199762,6 +1199782,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||oxpool.com^
 ||oxpowered.com^
 ||oxq.youprice.fr^
+||oxqbhdwccpvlg.space^
 ||oxqq.pandasuite.io^
 ||oxrbqlmvlynmu.website^
 ||oxrdktkaktdod.online^
@@ -1283454,6 +1283475,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||putbabytosleep.net^
 ||putbid.net^
 ||putchair.us^
+||putchenhuckle.com^
 ||putcherowldom.cfd^
 ||putchumt.com^
 ||putcqz.xyz^
@@ -1286796,6 +1286818,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||qbhyczr5hw.ru^
 ||qbhyczr5hw.ru^$third-party
 ||qbhzghb.xyz^
+||qbhzvldhqtxsg.online^
 ||qbiapxkofrlix.online^
 ||qbiavgzkhyqji.space^
 ||qbiddata.com^
@@ -1327569,6 +1327592,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||ritsaunders360.qualtrics.com^
 ||ritskovanvliet.nl^
 ||ritsllc.com^
+||ritsugranat.com^
 ||rittashop.com^
 ||ritteon.com^
 ||ritterglowcream.com^
@@ -1328426,6 +1328450,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||rlkeqcsygmmglv.com^
 ||rlkgonihsmmsh.online^
 ||rlkibkoisn.data.adobedc.net^
+||rlknoxyeldxij.online^
 ||rlkqo.aweber.com^
 ||rll996.com^
 ||rll9v.voluumtrk.com^
@@ -1351890,6 +1351915,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||sallaproduct.com^
 ||salleamebean.com^
 ||salleeairings.life^
+||salleesperminanklet.cfd^
 ||sallela.us^
 ||salleri.com^
 ||sallesp88.zzz.com.ua^
@@ -1381436,6 +1381462,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||shabanamahmood.co.uk^
 ||shabaneh.com^
 ||shabanidental1.unblog.fr^
+||shabanonicolo.com^
 ||shabashindian.co.uk^
 ||shabatiyuzaixianbocaiwang.yext.com^
 ||shabbatfdn.org^
@@ -1390149,6 +1390176,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||sikertirler.com^
 ||sikhera.com^
 ||sikhgeek.com^
+||sikhhownleblo.online^
 ||sikhjoda.com^
 ||sikhorhsp.com^
 ||sikhsho.com^
@@ -1425166,6 +1425194,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||snyderruben2.clickfunnels.com^
 ||snyersvp.cfd^
 ||snyhyxvbz.com^
+||snyingbiglot.cyou^
 ||snyk.mktoweb.com^
 ||snyk120.com^
 ||snymzzncolaia.website^
@@ -1460820,6 +1460849,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||sturmabteilung.xyz^
 ||sturminvestigations.com^
 ||sturnhan.000webhostapp.com^
+||sturvcsgbqwyu.online^
 ||sturypjhxnna.com^
 ||stusns2tic-cusns2r10.net.daraz.com^
 ||stussy-outlet.vip^
@@ -1461507,6 +1461537,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||subgitrelais.com^
 ||subglacial-verses.000webhostapp.com^
 ||subglobular-paramet.000webhostapp.com^
+||subgpxarvevqe.website^
 ||subgraph.observer^
 ||subgumgutwise.com^
 ||subha.info^
@@ -1477332,6 +1477363,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||tabworks.pbworks.com^
 ||tabyee.cn^
 ||tabyw.wb-gt.com^
+||tabzdtvxkiovf.online^
 ||tabzrgwyyirmd.online^
 ||tac-production-eu.tactilews.com^
 ||tac-production-us.tactilews.com^
@@ -1515227,6 +1515259,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||tpyhitmfoszmw.website^
 ||tpyxplkcap.top^
 ||tpzatf.xyz^
+||tpzkwkvsioayi.space^
 ||tpzngi.com^
 ||tpzusttazvjxz.online^
 ||tpzws.rdtk.io^
@@ -1552817,6 +1552850,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||urielava.krishna.tt.omtrdc.net^
 ||urielycas.chickenkiller.com^
 ||urifiel.pw^
+||urijuppmhdizp.online^
 ||urimnugocfr.com^
 ||urimtats.com^
 ||urinary.charity^
@@ -1588808,6 +1588842,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||vzmmlnlafhbxgz.com^
 ||vzncjeftbnbxt.online^
 ||vzoarcomvorz.com^
+||vzobzivasj.de^
 ||vzofbsmlnuumm.space^
 ||vzogumhi.jeannesrstewart.cfd^
 ||vzong-staging-interaction.net.daraz.com^
@@ -1627641,6 +1627676,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||wko.at/gcm/cookie.js$script
 ||wko.at/static/ct/consent.js$script
 ||wko.oewabox.at^
+||wkodzybkiosgw.website^
 ||wkofgzxaut2alan6irq6xlgnqekby1509915540.nuid.imrworldwide.com^
 ||wkolxmbpx3lt76v9nmn6z7qu89h.rest^
 ||wkoocdlvzcmzd.space^
@@ -1628115,6 +1628151,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||wlgeyahy.yyjvimo.com^
 ||wlggoretest12.112.2o7.net^
 ||wlgivooohhsen.space^
+||wlgkgezzmtsri.website^
 ||wlgmr.adsbtrack.com^
 ||wlgo.aniview.com^
 ||wlgo1.aniview.com^
@@ -1891184,6 +1891221,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||xdtzwm3ubuwf.s.adsco.re^
 ||xdu.gvt01.com^
 ||xdu4.adj.st^
+||xdusefmkalfgq.site^
 ||xduwlgjvv5.xyz^
 ||xdvkpwhrhvara.site^
 ||xdvktsqotrvir.website^
@@ -1899381,6 +1899419,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||xstreamsoftwar3x.com^
 ||xstress.xyz^
 ||xstrip.online^
+||xstrwehzwoaap.space^
 ||xstts.cc^
 ||xstudy.ophiocorvette.com^
 ||xstudyhelp.com^
@@ -1926753,6 +1926792,7 @@ zzap.ru###ctl00_TopPanel_LangPanel>.top
 ||zqqxtbygklfan.online^
 ||zqqydxzdxvwqs.online^
 ||zqqz.papiashvili.top^
+||zqramxyrbdndp.online^
 ||zqrb.com.cn^
 ||zqrctmpxxagnb.website^
 ||zqrocnknltqrq.space^
